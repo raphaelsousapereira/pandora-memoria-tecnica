@@ -976,3 +976,112 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:**
   github.com/raphaelsousapereira/porto-alegre-em-dados/pull/31; snippet #190 atualizado em 29/11/2026 (aguarda o
   editor religar); confirmação: editor-chefe, na primeira publicação depois da v3.
+
+## 2026-11-29 · PORTOALEGRE-2026-022 · Liquidado inflado: estornos de empenho fora da soma por filtrar o histórico (TCE-RS)
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; `tratamento/arborizacao_contratos_poa.py`
+  e nova `tools/investigar_contratos.py`; bruto `dados/bruto/tce-rs/empenhos-54900-<ano>.csv.zip` (despesa por
+  empenho, TCE-RS); sessão Claude Code na nuvem; ramo `claude/eager-mayer-shmsa6` (PR #33); horários em UTC.
+- **Pedido e critério observável de aceite:** o editor pediu que o PANDORA aprenda o trabalho manual da série "A muda
+  e o dinheiro" para investigar gastos mais rápido. Aceite: um comando gera o dossiê de contratos de qualquer objeto e
+  bate com as tabelas feitas à mão; números publicados conferem com a soma por empenho.
+- **Memória consultada antes da mudança (commit e IDs):** MEMORIA.md@c71e469; PORTOALEGRE-2026-005 (LicitaCon DMAE,
+  contrato não localizado), PORTOALEGRE-2026-021 (Ponte). Nenhum caso sobre estorno ou restos a pagar.
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** a matéria publicada "Do viveiro à calçada"
+  dizia que o contrato 88243 (ECSAM) terminou com 90,3% liquidado (R$ 2.824.517,97). Ao generalizar o tratamento na
+  ferramenta e testá-la em outro objeto (podas), apareceram R$ -588.673,69 de liquidações da ECSAM "sem número de
+  contrato". Esperado: soma igual à do empenho. Observado: a soma por linha filtrada ignorava os estornos.
+- **Hipóteses em ordem e teste que diferencia cada uma:** (1) estornos são de outro contrato da mesma empresa
+  (ECSAM tinha contrato de calçadas): teste = agrupar pelo número do empenho; os 10 estornos estavam nos 7 empenhos
+  de arborização. (2) duplicação entre arquivos anuais: teste = chave (tipo, empenho, liquidação, data, valores);
+  só uma linha repetida, de outro contrato. (3) penhora reliquidada a outro credor: nenhum outro credor nesses
+  empenhos.
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:**
+  1. Tratamento original: linha "L" com CNPJ do contrato e histórico com o objeto (ou número do contrato). Correto
+     para F. Santos (sem estornos), errado para ECSAM e Athena.
+  2. Ferramenta com o mesmo filtro: falso "0% liquidado" em contratos de podas (empresa com 3 contratos, número só
+     na liquidação). Mudou para atribuição por empenho.
+  3. Atribuição por empenho: qualquer operação com o número do contrato marca o empenho; senão, a linha "E" com o
+     objeto no histórico (só quando a empresa tem um contrato na busca). Somam-se todas as operações desses empenhos.
+- **Causa demonstrada, evidência e causas ainda incertas:** estornos de liquidação ("RETIFICACAO DA DESPESA
+  LIQUIDADA", "NF SUBSTITUIDA", "PENHORA JUDICIAL", "DESMEMBRAR O VALOR") não repetem o objeto no histórico. Somas
+  por empenho: ECSAM R$ 2.235.844,28 (71,5%), Athena R$ 498.129,23 (antes 616.165,91), F. Santos e Progaia iguais.
+  Também: o arquivo de um ano repete operações do anterior (restos a pagar); CNPJ sem zeros à esquerda; número do
+  contrato às vezes só na liquidação, ou "0". Incerto: se a penhora judicial da ECSAM foi paga ao juízo por outro
+  caminho (não aparece nesses empenhos).
+- **Correção exata, arquivos, configurações e condições de aplicação:** `tratamento/arborizacao_contratos_poa.py`
+  soma por empenho com deduplicação; `tools/investigar_contratos.py` (novo) faz o mesmo para qualquer objeto e
+  separa "liquidado sem número de contrato" quando a empresa tem vários contratos (não calcula percentual); ficha
+  `arvores-contratos-poa` com cuidado e nota de correção; matéria 124 com nota de correção datada; registro em
+  `/correcoes/`. Manual: `editorial/manual-investigacao-financeira.md`; Alma v4.2.
+- **Verificação de implementação, build, runtime e jornada do usuário:** ferramenta em arborização reproduz F. Santos
+  R$ 777.405,49 e a soma por empenho dos outros três; em podas, atribui R$ 6,0 mi e R$ 3,3 mi a dois contratos
+  pelo número e avisa R$ 20,6 mi sem número. `verificar_dados` 0 erro, `verificar_site` 300 páginas 0 erro, testes
+  do motor OK. Publicação da correção aguarda o "publique" do editor.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** testado em dois objetos do órgão 54900;
+  outros órgãos podem preencher `nr_contrato` de outro jeito. O mês é o da operação, não o da competência.
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** sinal de regressão: liquidado maior que empenhado
+  líquido, ou percentual acima de 100%; liquidações negativas fora de qualquer contrato no relatório.
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** rodar
+  `python3 tools/investigar_contratos.py --objeto "<regex>"` e conferir, por contrato, empenhado líquido x liquidado x
+  pago. Antes de publicar percentual liquidado, listar as liquidações negativas do empenho.
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:**
+  github.com/raphaelsousapereira/porto-alegre-em-dados/pull/33 (commits 495d182 e anteriores); confirmação: editor-chefe.
+
+## 2026-11-29 · PORTOALEGRE-2026-023 · Unidade de reposição somada como unidade nova (13.596 "árvores" eram 12.445)
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; `tratamento/arvores_poa.py`,
+  `tratamento/arborizacao_poa.py`, fichas `custo-arvore-poa` e `arvores-licitacoes-resumo-poa`; UTC.
+- **Pedido e critério observável de aceite:** corrigir a matéria "Arborização de Porto Alegre" (post 2463). Aceite:
+  texto, fichas e página de Correções mostram 12.445 árvores novas e R$ 637,39 por árvore nova em 2025.
+- **Memória consultada antes da mudança (commit e IDs):** MEMORIA.md@c71e469; nenhum caso semelhante.
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** a regex de itens de árvore incluía "MUDAS DE
+  REPOSIÇÃO" (troca de muda morta pedida pela fiscalização e paga pela Prefeitura). Total publicado 13.596; novas
+  12.445 (2022: 5.420; 2023: 3.525; 2025: 3.500) + 1.151 de reposição. Custo por árvore 2025: R$ 612,04 → R$ 637,39.
+- **Hipóteses em ordem e teste que diferencia cada uma:** conferir o termo de referência de 2022 (5.420 implantações
+  estimadas) contra o total tratado (5.871): diferença 451 = itens de reposição.
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:** separar colunas
+  `mudas_novas`/`mudas_reposicao` no tratamento; dividir o valor pelas novas; reescrever fichas e texto; nota de
+  correção e primeiro registro na página de Correções (WordPress 18, editada por `content/edit`, porque a Ponte não
+  sincroniza políticas).
+- **Causa demonstrada, evidência e causas ainda incertas:** regex ampla demais e conferência só do total.
+- **Correção exata, arquivos, configurações e condições de aplicação:** commits do PR #33 de 29/11/2026; matéria
+  republicada pela Ponte (diferente (texto)), fichas 207 e 2529 atualizadas.
+- **Verificação de implementação, build, runtime e jornada do usuário:** no ar: matéria com 12.445 e 637,39 e a nota;
+  fichas atualizadas; `/correcoes/` com a entrada.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** vale para qualquer contagem de unidades
+  em licitação (reposição, garantia, retrabalho, substituição).
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** a ficha guarda o cuidado com o valor antigo.
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** antes de dividir valor por
+  unidade, listar itens com "reposi|substitui|garantia|refazer" (`investigar_contratos.py --itens`) e comparar o
+  total com o quantitativo do termo de referência.
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR #33; publicado em 29/11/2026
+  com aprovação do editor ("faça correção").
+
+## 2026-11-29 · PORTOALEGRE-2026-024 · Fontes e passos do jornalismo investigativo financeiro (INMET recusa, Banco de Imagens, Gmail, Ponte)
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; coletores e publicação; UTC.
+- **Pedido e critério observável de aceite:** registrar o que custou tempo na série das mudas para a próxima ser
+  mais rápida. Aceite: cada item com o atalho testado.
+- **Memória consultada antes da mudança (commit e IDs):** MEMORIA.md@c71e469; PORTOALEGRE-2026-003 (Commons 429, Banco
+  de Imagens), PORTOALEGRE-2026-021 (Ponte).
+- **Sintoma, ponto de reprodução, comportamento esperado e observado e correção (um por linha):**
+  1. INMET (`portal.inmet.gov.br`, `bdmep`, `apitempo`): curl "Empty reply from server" com rede irrestrita; não é
+     política do ambiente. Saída: NASA POWER (`coletores/nasa_power.py`, PRECTOTCORR e T2M_MAX), dita como estimativa.
+  2. Banco de Imagens: `/search/imagem` dá 500; `/search/node?keys=<termos>` funciona; o original está em
+     `/imagem/<id>` (link `/sites/default/files/...`). Achou fotos do mesmo evento do comunicado citado.
+  3. Páginas da Prefeitura misturam UTF-8 e Latin-1: `decode("utf-8", errors="replace")` e cortar em `region-content`.
+  4. Busca do portal: `https://prefeitura.poa.br/pesquisa?search_api_fulltext=<termos>` (achou o Portal de Plantios).
+  5. Painel de terceiro (Arbolink) sem API documentada: sondar endpoints foi negado pelo classificador; consultar na
+     tela e pedir dados abertos.
+  6. Gmail desconectado bloqueia o envio do pedido de manifestação (trava 8): guardar o texto em
+     `editorial/<tema>/pedido-manifestacao-*.md` e só publicar crítica depois do envio.
+  7. Ponte: `slugs` só filtra matérias; as páginas de ficha só entram na sincronização completa. `site/gerar.py`
+     precisa rodar duas vezes para o "usado em" das fichas novas.
+  8. LicitaCon por órgão de outros municípios: lista em `dados/auxiliar/orgaos_auditados_rs.csv`; arquivo anual
+     estadual tem cerca de 300 MB. PNCP: `/api/search/?q=<termos>&tipos_documento=contrato` responde.
+- **Causa demonstrada, evidência e causas ainda incertas:** INMET provavelmente bloqueia IP de nuvem (não confirmado).
+- **Verificação:** cada atalho foi usado na série (matérias 124 a 127).
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** `editorial/manual-investigacao-financeira.md`
+  no Porto Alegre em Dados, seção "Armadilhas das fontes".
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR #33 do porto-alegre-em-dados.
