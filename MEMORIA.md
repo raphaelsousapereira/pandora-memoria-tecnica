@@ -913,3 +913,66 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
     num arquivo.
   - Depois da edição, restaurar com o mesmo `UPDATE` aprovado.
   - Ou registrar um snippet que preserve `post_modified` quando o conteúdo não muda. Isso fica pendente; não foi feito.
+
+## 2026-11-29 · PORTOALEGRE-2026-021 · PANDORA Ponte sobrescreve edição feita no WordPress e infla "Atualizado em" quando só o carrossel muda
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; PANDORA Ponte (snippet WPCode
+  #190, `POST /pandora/v1/sincronizar`), `tools/publicar.py exportar`, `tools/fichas_paginas.py`; WordPress na
+  HostGator; repositório `porto-alegre-em-dados` (ramo `claude/eager-mayer-shmsa6`, PR #31); caixa de saída
+  `porto-alegre-em-dados-publicado` (commits `0b697aa` e `f577065`). Horários do banco em UTC (o site usa UTC).
+- **Pedido e critério observável de aceite:** publicar uma matéria nova (Parque Pontal, post 2302) sem mudar nada
+  além dela no site: nenhuma outra matéria com "Atualizado em" novo, nenhuma página voltando a uma versão antiga.
+- **Memória consultada antes da mudança (commit e IDs):** `74e1917`; PORTOALEGRE-2026-014 (publicar pela Ponte),
+  PORTOALEGRE-2026-019 e sua retificação (data de atualização inflada por edição técnica).
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:**
+  1. O primeiro `exportar`, feito no ramo de trabalho, tirava do pacote 4 matérias publicadas e 6 fichas: o site no
+     ar era gerado de outro ramo (`claude/portoalegreemdados-wpvibe-signup-s9bciv`), nunca juntado ao `main`.
+  2. Com o pacote certo, a sincronização voltou as páginas `lami` (331) e `parques-horarios-poa` (483) para a versão
+     de 25/11, apagando parágrafos com links para Praia do Lami e camping que outro agente escreveu direto no
+     WordPress em 28/11. A Ponte compara só "pacote × WordPress", não sabe o que ela mesma gravou.
+  3. Publicar uma matéria muda o carrossel "Destaques do momento" de todas as outras; a Ponte gravou 18 matérias e
+     o "Atualizado em" delas foi para 29/11 15:52 (`wp_update_post` sempre renova `post_modified`). Esperado: data
+     só muda quando o texto muda (trava 9 da alma).
+- **Hipóteses em ordem e teste que diferencia cada uma:**
+  - Pacote menor por erro do exportador × por ramo diferente: comparar matérias e páginas do pacote antigo e do novo
+    (`git show HEAD~1:pacote.json`) e procurar o commit das matérias que faltavam (`git branch -r --contains`).
+  - Páginas 331/483 mudadas pela Ponte × por outra pessoa: comparar `MD5(post_content)` das revisões; a revisão das
+    15:51 era idêntica (MD5) à de 25/11, e a de 28/11 tinha os parágrafos a mais.
+  - Diferença das 18 matérias editorial × navegação: diff do conteúdo por tag; 22 linhas, todas dentro do carrossel.
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:**
+  1. Juntar o ramo publicado ao de trabalho: conflitos em 10 arquivos-fonte (incluindo `gerar.py`). Abortado para
+     publicar primeiro.
+  2. Worktree do ramo publicado + só os arquivos da matéria nova → `exportar`: pacote igual ao no ar mais a matéria
+     (0 matérias e 0 páginas diferentes). Publicado assim.
+  3. Restauração dos parágrafos com `/wpvibe/v1/content/edit` (bytes iguais às revisões de 28/11).
+  4. `UPDATE` aprovado pelo editor devolvendo `post_modified` à maior revisão anterior à sincronização (20 linhas).
+  5. Depois, junção completa no PR #31 e Ponte v3.
+- **Causa demonstrada, evidência e causas ainda incertas:** (a) site publicado a partir de ramo não juntado;
+  (b) a Ponte v2 sobrescreve qualquer diferença, sem saber se veio do repositório ou de edição no WordPress;
+  (c) a Ponte v2 trata navegação gerada (carrossel, "Leia também", box no meio, links `class="ligacao"`) como texto.
+  Incerto: se outras páginas já perderam edições feitas no WordPress em sincronizações anteriores.
+- **Correção exata, arquivos, configurações e condições de aplicação:**
+  - PR #31 junta o ramo publicado ao `main`: o pacote gerado do `main` passa a ser igual, byte a byte, ao publicado.
+  - `wordpress/paragrafos-so-wordpress.csv` (slug, trecho antes do qual entra, HTML), aplicado por
+    `tools/fichas_paginas.py`; `tools/verificar_site.py` aceita link relativo para página de `paginas-so-wordpress.txt`.
+  - PANDORA Ponte v3 (`wordpress/ponte-wpcode.php`, snippet #190): MD5 "editorial" sem a navegação gerada; se só a
+    navegação muda, grava com a data anterior (filtro `wp_insert_post_data`) e não avisa o IndexNow; guarda em
+    `_pandora_ponte_md5` o que gravou e recusa ("recusado: editado no WordPress") quando o conteúdo atual é outro,
+    salvo `"forcar": true`. Post sem o registro é tratado como antes e passa a ter o registro.
+- **Verificação de implementação, build, runtime e jornada do usuário:** `php wordpress/testes/ponte_teste.php
+  <pacote antes> <pacote depois>` com os pacotes de 29/11: 12 iguais, 18 navegação, 1 texto (a matéria nova); 9 casos
+  unitários OK. Site: 269 páginas, 0 erro; dados: 0 erro. No ar, a matéria do prefeito voltou a "Atualizado em
+  27/11/2026 00:11" e `dateModified` do Yoast acompanhou.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** o teste da Ponte roda sem WordPress (só
+  as funções de decisão). A gravação com data mantida só se confirma na primeira sincronização com a v3 ligada. A
+  proteção contra sobrescrever só vale para posts que a v3 já registrou.
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** regressão aparece como "Atualizado em" do dia da
+  publicação em matérias que não mudaram, ou parágrafo sumido de página editada no WordPress. Recuperar pelas
+  revisões (`wpcu_posts` com `post_type='revision'`) e pelo `UPDATE` de PORTOALEGRE-2026-019.
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** antes de sincronizar, rodar
+  sem `aplicar` e ler `materias`/`paginas`: tudo além da matéria nova deve vir "igual" ou "diferente (navegacao)";
+  "texto" inesperado ou "recusado: editado no WordPress" para tudo. Antes de exportar, comparar o pacote novo com o
+  último publicado (matérias e páginas que somem são sinal de ramo errado).
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:**
+  github.com/raphaelsousapereira/porto-alegre-em-dados/pull/31; snippet #190 atualizado em 29/11/2026 (aguarda o
+  editor religar); confirmação: editor-chefe, na primeira publicação depois da v3.

@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-29T16:15:34+00:00",
+  "base": "74e1917136d4693305a2a67da31d89a3e204ba58",
+  "head": "eb3269d087a0e1be7cce7f5a19023cd098eb6e60",
+  "commits": [
+    {
+      "sha": "eb3269d087a0e1be7cce7f5a19023cd098eb6e60",
+      "autor": "Claude",
+      "data": "2026-11-29T16:15:34+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-021, Ponte sobrescreve edição do WordPress e infla \"Atualizado em\"",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "294d390b768f3878b177c69195d169fc3f59ef811ace7eae63c1b71bd3fbdedd"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "entrada nova na memória técnica, só texto em MEMORIA.md (registro de descoberta, sem código)."
+  },
+  "memoria": {
+    "commit": "74e1917"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
