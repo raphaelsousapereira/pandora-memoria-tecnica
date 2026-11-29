@@ -860,3 +860,28 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   porto-alegre-em-dados (`site/materias/imagens.csv`) não registra essas 84 matérias nem as fotos.
 - Próxima ocorrência: buscar primeiro na biblioteca do site e no Banco de Imagens; para o Commons, `upload_media`
   direto pela URL da miniatura; depois de definir `featured_media` em lote, salvar de novo e conferir `og:image`.
+
+## 2026-11-29 · PORTOALEGRE-2026-020 · Releases da Prefeitura: "data no calendário" não é a hora de publicação
+
+- Projeto, componente: porto-alegre-em-dados, `coletores/poa_releases.py`, `tratamento/releases_poa.py`,
+  `tools/rascunho_release.py` (commit 49ada72, ramo `claude/eager-mayer-shmsa6`).
+- Pedido e critério de aceite: coletor do feed da Prefeitura com rascunho cruzado com fichas e pautas; coletar duas
+  vezes não duplica; tratamento reproduzível (`tools/verificar_dados.py` com 0 erro).
+- Memória consultada: 6b2e98c e PORTOALEGRE-2026-019 (este ramo); PORTOALEGRE-2026-005 (comunicado × contrato).
+- Achados:
+  - O horário da página (`field-noticia-data-no-calendario`, repetido no `pubDate` do RSS) é o dia do evento nos
+    releases de agenda: jornais publicaram de 1 a 3 dias "antes" dele.
+  - Para medir velocidade, use o `coletado_em` da primeira coleta.
+  - O RSS traz só 10 itens e a Prefeitura publica cerca de 16 por dia. Ler também `/noticias?page=0..1`.
+  - Campos Drupal: `field-notici` é o repórter (não o olho); `field-editor` é o editor; a legenda da foto é
+    `<figcaption>`; a foto liga para `bancodeimagens.../imagem/<código>`.
+  - Há bytes latin-1 soltos no HTML: decodificar com `errors="replace"`.
+- Armadilhas do rascunho automático:
+  - Editoria por "primeira palavra que aparece" errava (placas viraram "educação" por causa de "Educação
+    Ambiental"). A nota por contagem, com peso 3 no título, acertou os 20 releases.
+  - Expressões com várias palavras não podem ser quebradas por espaço: "casa de bomba" virava "de".
+- Verificação: 20 releases coletados; a segunda execução trouxe 0 novos; `verificar_dados` deu 0 erro.
+  - `verificar_site` dá 1 erro (`site/dist/index.html` difere do gerador). O mesmo erro aparece no `main`, sem
+    relação com esta mudança.
+- Próxima ocorrência: se o release não tiver `field-notici`, o corpo vai até as tags e pode trazer o nome do editor.
+  Conferir `palavras` e o fim do corpo.
