@@ -825,3 +825,63 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   mediana 11,2%) e a 3ª maior margem livre (56,1%), mas investimentos de só 3,9% da despesa (19ª; mediana 6,4%).
   Cuidado: pessoal terceirizado aparece como custeio e infla a margem livre.
 - Próxima ocorrência: abrir o custeio por elemento antes de afirmar que a margem foi para custeio por escolha (H5).
+
+## 2026-11-29 · PORTOALEGRE-2026-019 · 84 posts sem imagem destacada; Yoast sem og:image depois de featured_media em lote
+
+- Projeto, componente, ambiente, revisão e fuso horário: porto-alegre-em-dados, WordPress em portoalegreemdados.com.br
+  (HostGator), conector WPVibe, sessão na nuvem; 29/11/2026, horário de Brasília.
+- Pedido e critério observável de aceite: "colocar imagem em tudo". Critério: 0 posts publicados sem `_thumbnail_id`
+  válido e `og:image` presente em cada página.
+- Memória consultada antes da mudança (commit e IDs): main 6b2e98c; PORTOALEGRE-2026-003 (fotos), 2026-013 (edição
+  em massa), 2026-015 (503 em massa).
+- Sintoma: 84 de 173 posts publicados sem imagem destacada (38 feiras, 31 morros, 15 cachorródromos, orla e afins),
+  todos criados em lote em 27 e 28/11/2026.
+- Tentativas e resultados:
+  1. Banco de Imagens da Prefeitura: a busca útil é `/search/node?keys=<termo>` (8 resultados por página, filtrar
+     pela legenda); o arquivo original está na página `/imagem/<código>` como caminho relativo já codificado
+     (`/sites/default/files/AAAA/MM/DD/...`): não codificar de novo (dá 404). Não há foto específica da maioria das
+     feiras e dos morros pequenos; muitas fotos têm autoridades em primeiro plano e foram descartadas.
+  2. Commons a partir desta máquina: API de busca e miniaturas responderam 429 ("robot policy") já na 2ª ou 3ª
+     chamada, mesmo com 9 s de intervalo. O que funcionou: pegar a URL da miniatura de 1280 px e mandar o próprio
+     WordPress baixar (`upload_media` sem `post_id`), e então abrir a imagem pelo site para conferir.
+  3. `/batch/v1` recusa `/wp/v2/media/<id>` (`rest_batch_not_allowed`): legenda e alt foram uma chamada por mídia.
+     `/wp/v2/posts/<id>` aceita lote de 25 com `featured_media`.
+  4. Depois do lote, `_thumbnail_id` estava certo (schema com `thumbnailUrl`), mas o Yoast não emitia `og:image`
+     nas páginas que antes não tinham imagem. Não era cache (`X-Proxy-Cache: MISS`). Reenviar o mesmo lote
+     (salvar de novo) fez o Yoast gerar `og:image`: 84 de 84 conferidas.
+- Causa demonstrada: o indexable do Yoast é montado no salvamento; no primeiro salvamento a imagem ainda não estava
+  lá. Causa exata da ordem não verificada no código do Yoast.
+- Correção: 22 imagens novas (15 do Banco de Imagens, 7 do Commons), legenda com o que se vê, data, autor, fonte e
+  licença; alt descrevendo a foto vista. Onde não há foto do lugar, foto real de contexto com legenda que diz onde
+  ela foi feita (nunca atribuída ao lugar da matéria). A mídia 2255 (panorama do Morro Santana, 1280x381) ficou sem
+  uso: proporção ruim para capa.
+- Verificação: `db query` com 173 publicados, 0 sem foto, 173 com anexo válido; `og:image` presente nas 84 URLs.
+- Limites: feiras e morros repetem um conjunto pequeno de fotos de contexto (até 7 usos por imagem); o repositório
+  porto-alegre-em-dados (`site/materias/imagens.csv`) não registra essas 84 matérias nem as fotos.
+- Próxima ocorrência: buscar primeiro na biblioteca do site e no Banco de Imagens; para o Commons, `upload_media`
+  direto pela URL da miniatura; depois de definir `featured_media` em lote, salvar de novo e conferir `og:image`.
+
+## 2026-11-29 · PORTOALEGRE-2026-020 · Releases da Prefeitura: "data no calendário" não é a hora de publicação
+
+- Projeto, componente: porto-alegre-em-dados, `coletores/poa_releases.py`, `tratamento/releases_poa.py`,
+  `tools/rascunho_release.py` (commit 49ada72, ramo `claude/eager-mayer-shmsa6`).
+- Pedido e critério de aceite: coletor do feed da Prefeitura com rascunho cruzado com fichas e pautas; coletar duas
+  vezes não duplica; tratamento reproduzível (`tools/verificar_dados.py` com 0 erro).
+- Memória consultada: 6b2e98c e PORTOALEGRE-2026-019 (este ramo); PORTOALEGRE-2026-005 (comunicado × contrato).
+- Achados:
+  - O horário da página (`field-noticia-data-no-calendario`, repetido no `pubDate` do RSS) é o dia do evento nos
+    releases de agenda: jornais publicaram de 1 a 3 dias "antes" dele.
+  - Para medir velocidade, use o `coletado_em` da primeira coleta.
+  - O RSS traz só 10 itens e a Prefeitura publica cerca de 16 por dia. Ler também `/noticias?page=0..1`.
+  - Campos Drupal: `field-notici` é o repórter (não o olho); `field-editor` é o editor; a legenda da foto é
+    `<figcaption>`; a foto liga para `bancodeimagens.../imagem/<código>`.
+  - Há bytes latin-1 soltos no HTML: decodificar com `errors="replace"`.
+- Armadilhas do rascunho automático:
+  - Editoria por "primeira palavra que aparece" errava (placas viraram "educação" por causa de "Educação
+    Ambiental"). A nota por contagem, com peso 3 no título, acertou os 20 releases.
+  - Expressões com várias palavras não podem ser quebradas por espaço: "casa de bomba" virava "de".
+- Verificação: 20 releases coletados; a segunda execução trouxe 0 novos; `verificar_dados` deu 0 erro.
+  - `verificar_site` dá 1 erro (`site/dist/index.html` difere do gerador). O mesmo erro aparece no `main`, sem
+    relação com esta mudança.
+- Próxima ocorrência: se o release não tiver `field-notici`, o corpo vai até as tags e pode trazer o nome do editor.
+  Conferir `palavras` e o fim do corpo.

@@ -1,0 +1,108 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-29T03:48:10+00:00",
+  "base": "6b2e98cbc5fac43e3935bcfa4407cc91a1de78eb",
+  "head": "c225eb6c7eb85d352928020196ef7289f9d60682",
+  "commits": [
+    {
+      "sha": "c225eb6c7eb85d352928020196ef7289f9d60682",
+      "autor": "Claude",
+      "data": "2026-11-29T03:48:09+00:00",
+      "titulo": "Memória: releases da Prefeitura e a data no calendário (PORTOALEGRE-2026-020)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "7227d535c8814182a6bc4995e965a03aa2a3ae8b",
+      "autor": "Claude",
+      "data": "2026-11-29T03:21:34+00:00",
+      "titulo": "Governança: registra o BOM da entrada PORTOALEGRE-2026-019",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "5629f3ea3e659874d193533f0a0f2d1239007042",
+      "autor": "Claude",
+      "data": "2026-11-29T03:20:23+00:00",
+      "titulo": "Memória: imagens destacadas em massa e og:image do Yoast (PORTOALEGRE-2026-019)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 3,
+    "commits": 3
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "de8092b2d7ccff741e741c90e4069590139e369311f05c0dae7ec9cc5ec99a21"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "entrada nova de memória técnica, sem mudança de código"
+  },
+  "memoria": {
+    "commit": "6b2e98c"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
