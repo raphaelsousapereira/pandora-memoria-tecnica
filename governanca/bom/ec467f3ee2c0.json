@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-29T12:02:55+00:00",
+  "base": "29d24deea08e6819e1c0b568ce62dcf162bfa39a",
+  "head": "ec467f3ee2c01c4fae2c69e68d68ce1984fecbf2",
+  "commits": [
+    {
+      "sha": "ec467f3ee2c01c4fae2c69e68d68ce1984fecbf2",
+      "autor": "Claude",
+      "data": "2026-11-29T12:02:54+00:00",
+      "titulo": "Memória: retificação de PORTOALEGRE-2026-019, datas de atualização restauradas",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "ef8e849d60ab864380914c3eed46be47c00f7b3a721b9644b0a47b2d04ed9414"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "retificação de memória técnica, sem mudança de código"
+  },
+  "memoria": {
+    "commit": "29d24de"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}

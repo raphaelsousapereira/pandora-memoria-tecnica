@@ -885,3 +885,31 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
     relação com esta mudança.
 - Próxima ocorrência: se o release não tiver `field-notici`, o corpo vai até as tags e pode trazer o nome do editor.
   Conferir `palavras` e o fim do corpo.
+
+## 2026-11-29 · Retificação de PORTOALEGRE-2026-019 · Trocar a imagem destacada inflou "Atualizado em" em 84 matérias
+
+- **Sintoma:**
+  - Depois de definir `featured_media` em lote e salvar de novo (para o Yoast gerar `og:image`), as 84 matérias
+    passaram a exibir "Atualizado em 29/11/2026", sem mudança no texto.
+  - O mesmo valor apareceu no `dateModified` do JSON-LD e no `lastmod` do sitemap.
+  - Isso viola a trava 9 da Alma v4 (`editorial/alma-pandora.md`).
+- **Causa:**
+  - Todo `POST /wp/v2/posts/<id>` grava `post_modified` com a hora atual, mesmo quando só muda a imagem destacada.
+  - `wp post update` também não aceita outra data.
+  - A troca de imagem não cria revisão.
+- **Correção (aprovada pelo editor no WPVibe, 84 linhas em cada tabela):**
+  - `UPDATE wpcu_posts`: `post_modified` e `post_modified_gmt` voltam ao `MAX(post_modified)` das revisões de cada
+    post, ou seja, a última mudança real de texto.
+  - `UPDATE wpcu_yoast_indexable`: `object_last_modified` volta ao mesmo valor. O Yoast não tem uma ability para isso.
+  - O WPVibe limpou o cache de objetos sozinho.
+- **Verificação:**
+  - 0 matérias com data em 29/11 e 0 com atualização anterior à publicação.
+  - Yoast igual ao post nas 84.
+  - Páginas conferidas: Feira do Camaquã (28/11 18:28), Morro da Polícia (27/11 21:18) e Parcão (27/11 14:45), no
+    texto visível, no `dateModified` e no `lastmod` do sitemap.
+  - O `og:image` continuou presente.
+- **Próxima ocorrência:**
+  - Antes de qualquer edição técnica em lote (imagem, metadado, SEO), guardar `ID, post_modified, post_modified_gmt`
+    num arquivo.
+  - Depois da edição, restaurar com o mesmo `UPDATE` aprovado.
+  - Ou registrar um snippet que preserve `post_modified` quando o conteúdo não muda. Isso fica pendente; não foi feito.
