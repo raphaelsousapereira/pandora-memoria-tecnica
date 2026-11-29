@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-29T03:21:34+00:00",
+  "base": "6b2e98cbc5fac43e3935bcfa4407cc91a1de78eb",
+  "head": "5629f3ea3e659874d193533f0a0f2d1239007042",
+  "commits": [
+    {
+      "sha": "5629f3ea3e659874d193533f0a0f2d1239007042",
+      "autor": "Claude",
+      "data": "2026-11-29T03:20:23+00:00",
+      "titulo": "Memória: imagens destacadas em massa e og:image do Yoast (PORTOALEGRE-2026-019)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "1b5911bd5bc2c231a3f2c79d5172159b1b2e06f478c2cfe1c08d9d0d98b9d292"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "entrada nova de memória técnica, sem mudança de código"
+  },
+  "memoria": {
+    "commit": "6b2e98c"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
