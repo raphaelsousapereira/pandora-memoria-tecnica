@@ -977,7 +977,54 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   github.com/raphaelsousapereira/porto-alegre-em-dados/pull/31; snippet #190 atualizado em 29/11/2026 (aguarda o
   editor religar); confirmação: editor-chefe, na primeira publicação depois da v3.
 
-## 2026-11-29 · PORTOALEGRE-2026-022 · Liquidado inflado: estornos de empenho fora da soma por filtrar o histórico (TCE-RS)
+## 2026-11-30 · PORTOALEGRE-2026-022 · "Ouvir a matéria" sem destaque nem velocidade; "Siga no Google" ocupando meia tela
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados, barra de leitura e convite
+  "Siga no Google" das matérias (`FERRAMENTAS_LEITURA` e `siga_no_google()` em `site/gerar.py`, vão no texto do post
+  pela PANDORA Ponte); base `704270e`, commit `31507f5`, ramo `claude/siga-porto-alegre-layout-jfgocf`. Fuso: UTC-3.
+- **Pedido e critério observável de aceite:** caixa do Google menor; "Ouvir" com mais destaque e com opção de tempo
+  visível, comparando com o player de um portal concorrente (play, forma de onda, 0:00 e 1.0x).
+- **Memória consultada antes da mudança (commit e IDs):** main `c71e469`; PORTOALEGRE-2026-006 (wpautop e envio do
+  conteúdo), VOZ-2026-001 (só tema de voz, outro produto). Nenhum caso sobre a barra de leitura.
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** no iPhone a caixa "Siga" media ~460 px, e o
+  "Ouvir" era um botão igual a A−/A+, sem duração nem velocidade.
+- **Hipóteses em ordem e teste que diferencia cada uma:** n/a (pedido de desenho). No teste do novo player, o tempo
+  total saiu "0:02": a hipótese de filtro errado caiu ao contar 21 parágrafos no `article`; a causa era o momento.
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:** (1) colher trechos ao carregar
+  o script: só pegou o título; (2) colher no `DOMContentLoaded`: 48 trechos, 3:53 a 1,25x.
+- **Causa demonstrada, evidência e causas ainda incertas:** o `<script>` da barra fica no texto **antes** do corpo da
+  matéria; tudo que mede o texto precisa esperar o DOM. O ícone de pausa em CSS (bordas) virou bloco sólido porque o
+  tema usa `box-sizing:border-box`: declarar `content-box` no elemento.
+- **Correção exata, arquivos, configurações e condições de aplicação:** player com botão de 52 px, "≈ N min" antes de
+  tocar e "decorrido / total" depois, barra de trecho (`input range`), velocidade 1x→1,25x→1,5x→1,75x→2x→0,75x salva
+  em `localStorage` (`pad_vel`), parar. Frases de até 220 caracteres (Chrome corta fala longa); pausa = `cancel()` e
+  retomada do trecho (pause/resume falha no Android). Sem SVG no player (o envio troca SVG por `.pi` e exige nome);
+  JS e CSS em uma linha sem `<` nem `&` (wpautop/wptexturize). "Siga" virou link de uma linha (`.pad-siga`, 52 px);
+  `tools/wordpress_envio.py` reconhece o ícone pela classe nova.
+- **Verificação de implementação, build, runtime e jornada do usuário:** `site/gerar.py`, `verificar_site.py`
+  (269 páginas, 0 erro), `verificar_dados.py` (0 erro), testes do motor OK; Playwright no iPhone 13 com
+  `speechSynthesis` simulado: tocar, pausar, pular para o trecho 10, encadear até "Fim da leitura"; sem rolagem lateral.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** voz real não testada (Chromium sem voz
+  aqui); o tempo é estimado a 165 palavras/min e pode divergir da voz do aparelho. No ar só depois de exportar e
+  sincronizar pela Ponte; o snippet WPCode 61 ainda tem o CSS `.siga-google` antigo (inofensivo, sem uso).
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** reverter o commit e sincronizar. Regressão:
+  tempo "0:0x" (trechos colhidos cedo) ou player oculto em navegador com voz.
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** script que lê o texto da
+  matéria → confirmar se roda antes do corpo; ícone desenhado com borda → conferir `box-sizing` do tema.
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:**
+  github.com/raphaelsousapereira/porto-alegre-em-dados/tree/claude/siga-porto-alegre-layout-jfgocf (commit
+  `31507f5`); confirmação no celular: editor-chefe, depois da sincronização.
+
+## 2026-11-30 · Retificação de PORTOALEGRE-2026-022 · Compartilhar no topo
+
+- **Acréscimo:** o bloco de compartilhar do topo (botão WhatsApp + 7 ícones, ~140 px no iPhone) virou uma linha de
+  44 px: WhatsApp, Copiar link e Mais. "Mais" chama `navigator.share` e, sem ela, abre as redes num `<details>`.
+  Armadilhas: com o painel ancorado em `right:0` do `<details>` ele saiu pela esquerda da tela (ancorar no `nav`, com
+  `left:0`); o aviso "Link copiado" ao lado dos botões fazia a linha quebrar (virou texto do próprio botão e aviso
+  oculto para leitor de tela). Testado no Playwright em 320, 360 e 390 px; `navigator.share` real não testado
+  (Chromium headless não tem). Commit no projeto: ver ramo `claude/siga-porto-alegre-layout-jfgocf`.
+
+## 2026-11-29 · PORTOALEGRE-2026-023 · Liquidado inflado: estornos de empenho fora da soma por filtrar o histórico (TCE-RS)
 
 - **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; `tratamento/arborizacao_contratos_poa.py`
   e nova `tools/investigar_contratos.py`; bruto `dados/bruto/tce-rs/empenhos-54900-<ano>.csv.zip` (despesa por
@@ -1028,7 +1075,7 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:**
   github.com/raphaelsousapereira/porto-alegre-em-dados/pull/33 (commits 495d182 e anteriores); confirmação: editor-chefe.
 
-## 2026-11-29 · PORTOALEGRE-2026-023 · Unidade de reposição somada como unidade nova (13.596 "árvores" eram 12.445)
+## 2026-11-29 · PORTOALEGRE-2026-024 · Unidade de reposição somada como unidade nova (13.596 "árvores" eram 12.445)
 
 - **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; `tratamento/arvores_poa.py`,
   `tratamento/arborizacao_poa.py`, fichas `custo-arvore-poa` e `arvores-licitacoes-resumo-poa`; UTC.
@@ -1058,7 +1105,7 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR #33; publicado em 29/11/2026
   com aprovação do editor ("faça correção").
 
-## 2026-11-29 · PORTOALEGRE-2026-024 · Fontes e passos do jornalismo investigativo financeiro (INMET recusa, Banco de Imagens, Gmail, Ponte)
+## 2026-11-29 · PORTOALEGRE-2026-025 · Fontes e passos do jornalismo investigativo financeiro (INMET recusa, Banco de Imagens, Gmail, Ponte)
 
 - **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; coletores e publicação; UTC.
 - **Pedido e critério observável de aceite:** registrar o que custou tempo na série das mudas para a próxima ser
@@ -1091,3 +1138,19 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** `editorial/manual-investigacao-financeira.md`
   no Porto Alegre em Dados, seção "Armadilhas das fontes".
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR #33 do porto-alegre-em-dados.
+
+## 2026-11-30 · PORTOALEGRE-2026-026 · Link automático ("ligacao") rouba o termo do glossário e apaga o quadro "Termos desta matéria"
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados, `site/ligacoes.py` (links automáticos entre matérias) e `site/termos.py` (glossário), `site/gerar.py`; repositório porto-alegre-em-dados, ramo claude/eager-mayer-shmsa6 (commits 539c2f2 da saída e 5bd3ba4 da correção); horário de Brasília.
+- Pedido e critério observável de aceite: "mais conectividade entre todas as páginas", com links de matérias para páginas que existem só no WordPress (lazer, morros, feiras, limpeza) e de volta, sem mudar a data editorial nem o texto das matérias.
+- Memória consultada antes da mudança (commit e IDs): main 086a810; PORTOALEGRE-2026-021 (Ponte trata `class="ligacao"` como navegação e não muda a data).
+- Sintoma, ponto de reprodução, comportamento esperado e observado: com a âncora "unidade de saúde" em `site/materias/ancoras-wordpress.csv`, o teste sem aplicar da Ponte (`/pandora/v1/sincronizar` sem `aplicar`) marcou o post 37 (como-descobrir-seu-bairro...) como "diferente (texto)", e não "navegacao". No `site/dist`, o link automático tinha envolvido "unidade de saúde" dentro de "unidade de saúde de referência", que era termo do glossário. O glossário roda depois e não liga dentro de `<a>`, então o termo sumiu, e com ele o quadro "Termos desta matéria".
+- Hipóteses em ordem e teste que diferencia cada uma: (1) uma frase nova mudou o texto: `git diff` do HTML gerado; (2) um link tomou o lugar de outro elemento: procurar `class="termo"` e `class="termos"` removidos no diff. Foi a (2).
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: tirar a âncora "unidade de saúde" do CSV, gerar de novo e conferir com `git diff HEAD~1 -- site/dist | grep -c 'class="termos"'`, que deu 0 remoções. O teste sem aplicar passou a mostrar só "navegacao".
+- Causa demonstrada, evidência e causas ainda incertas: a ordem é `ligacoes.ligar` antes de `termos.ligar` (gerar.py, `com_ligacoes` e linha ~679). Uma âncora que é prefixo ou parte de um termo do glossário ganha a disputa. Não testamos outras âncoras contra todos os termos.
+- Correção exata, arquivos, configurações e condições de aplicação: a âncora foi removida. Recurso novo: `site/materias/ancoras-wordpress.csv` (url, titulo, frase), lido por `ligacoes.destinos_wordpress()` e `ligacoes.ancoras()`. Cada URL precisa estar em `wordpress/paginas-so-wordpress.txt` para o `tools/verificar_site.py` aceitar o link. Âncoras "veterinário" (casou com "hospital veterinário" do Saint'Hilaire, sentido errado) e "Réveillon" (duplicava um link manual) também saíram.
+- Verificação de implementação, build, runtime e jornada do usuário: `site/gerar.py` duas vezes, `tools/verificar_site.py` com 0 erro em 306 páginas, unittest de motor e tools OK. A Ponte aplicou só navegação (SHA e83a966 do pacote). Links conferidos no ar com curl em 7 páginas.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: o conflito só aparece quando a âncora coincide com um termo. O verificador do site não detecta termo perdido. O sinal confiável é a Ponte dizer "texto" onde se esperava "navegacao".
+- Recuperação, efeitos colaterais e como reconhecer regressão: se um quadro "Termos desta matéria" sumir, ou se a Ponte marcar "texto" depois de mexer só em âncoras, procure no diff do `site/dist` um `class="ligacao"` no lugar de um `class="termo"`.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: antes de acrescentar uma âncora, faça `grep -i "<frase>" wordpress/glossario.json`. Depois de gerar, rode o teste sem aplicar da Ponte: só "navegacao" é aceitável numa mudança de âncoras. Se acontecer de novo, faça `ligacoes.ligar` pular frases contidas em termos do glossário.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: commits 539c2f2/5bd3ba4 em porto-alegre-em-dados e e83a966 em porto-alegre-em-dados-publicado; aplicado em 30/11/2026; confirmação do editor pendente.
