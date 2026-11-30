@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-29T22:48:28+00:00",
+  "base": "c71e469a8538c5cea818fb417bffd2075783800c",
+  "head": "ed95f4720de95bbe2b02952cb9371f6bb8275675",
+  "commits": [
+    {
+      "sha": "ed95f4720de95bbe2b02952cb9371f6bb8275675",
+      "autor": "Claude",
+      "data": "2026-11-29T22:48:28+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-022 a 024, investigação financeira (estornos por empenho, reposição, fontes)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "e22222851696be8a0313377277eb1c80ae380014f420efd804497c6121349652"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem mudança de código neste repositório."
+  },
+  "memoria": {
+    "commit": "c71e469"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}

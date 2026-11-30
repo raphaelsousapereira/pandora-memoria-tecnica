@@ -1,0 +1,108 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-30T01:54:20+00:00",
+  "base": "c71e469a8538c5cea818fb417bffd2075783800c",
+  "head": "ce17d6e7e398ffcb8158e6293e56e5bde7f15131",
+  "commits": [
+    {
+      "sha": "ce17d6e7e398ffcb8158e6293e56e5bde7f15131",
+      "autor": "Claude",
+      "data": "2026-11-30T01:54:15+00:00",
+      "titulo": "Memória: atualiza PORTOALEGRE-2026-022 (correção publicada) e 024 (testes da ferramenta em iluminação, podas e DMAE)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "11faa3e77871eda3b3d23c7defeac8c37e2d0018",
+      "autor": "Claude",
+      "data": "2026-11-29T22:48:28+00:00",
+      "titulo": "Governança: registra o BOM de PORTOALEGRE-2026-022 a 024",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "ed95f4720de95bbe2b02952cb9371f6bb8275675",
+      "autor": "Claude",
+      "data": "2026-11-29T22:48:28+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-022 a 024, investigação financeira (estornos por empenho, reposição, fontes)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 3,
+    "commits": 3
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "77070d00b0d40d3e37dc0ee0c024b09fa54e54d2fab08e8d2d776a7c217c7950"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem mudança de código neste repositório."
+  },
+  "memoria": {
+    "commit": "c71e469"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
