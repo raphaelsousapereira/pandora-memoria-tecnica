@@ -1014,3 +1014,12 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:**
   github.com/raphaelsousapereira/porto-alegre-em-dados/tree/claude/siga-porto-alegre-layout-jfgocf (commit
   `31507f5`); confirmação no celular: editor-chefe, depois da sincronização.
+
+## 2026-11-30 · Retificação de PORTOALEGRE-2026-022 · Compartilhar no topo
+
+- **Acréscimo:** o bloco de compartilhar do topo (botão WhatsApp + 7 ícones, ~140 px no iPhone) virou uma linha de
+  44 px: WhatsApp, Copiar link e Mais. "Mais" chama `navigator.share` e, sem ela, abre as redes num `<details>`.
+  Armadilhas: com o painel ancorado em `right:0` do `<details>` ele saiu pela esquerda da tela (ancorar no `nav`, com
+  `left:0`); o aviso "Link copiado" ao lado dos botões fazia a linha quebrar (virou texto do próprio botão e aviso
+  oculto para leitor de tela). Testado no Playwright em 320, 360 e 390 px; `navigator.share` real não testado
+  (Chromium headless não tem). Commit no projeto: ver ramo `claude/siga-porto-alegre-layout-jfgocf`.
