@@ -1017,7 +1017,7 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Verificação de implementação, build, runtime e jornada do usuário:** ferramenta em arborização reproduz F. Santos
   R$ 777.405,49 e a soma por empenho dos outros três; em podas, atribui R$ 6,0 mi e R$ 3,3 mi a dois contratos
   pelo número e avisa R$ 20,6 mi sem número. `verificar_dados` 0 erro, `verificar_site` 300 páginas 0 erro, testes
-  do motor OK. Publicação da correção aguarda o "publique" do editor.
+  do motor OK. Correção publicada em 29/11/2026 ("1 sim" do editor): matéria 2537, ficha e /correcoes/ conferidas no ar.
 - **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** testado em dois objetos do órgão 54900;
   outros órgãos podem preencher `nr_contrato` de outro jeito. O mês é o da operação, não o da competência.
 - **Recuperação, efeitos colaterais e como reconhecer regressão:** sinal de regressão: liquidado maior que empenhado
@@ -1080,6 +1080,12 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
      precisa rodar duas vezes para o "usado em" das fichas novas.
   8. LicitaCon por órgão de outros municípios: lista em `dados/auxiliar/orgaos_auditados_rs.csv`; arquivo anual
      estadual tem cerca de 300 MB. PNCP: `/api/search/?q=<termos>&tipos_documento=contrato` responde.
+  9. Testes de 30/11/2026 (iluminação pública, podas, drenagem do DMAE) com `tools/investigar_contratos.py`:
+     consórcio recebe com CNPJ próprio (procurar pelo número do contrato em qualquer CNPJ); contrato de anos sem
+     empenho no acervo aparecia "0% liquidado" (agora "não medido"); renovação fora da base dava 126%; empenho
+     anterior ao contrato, da mesma empresa e objeto, foi atribuído a contrato novo (BRASMAC/DMAE, R$ 16,8 mi):
+     histórico só vale dentro da vigência (60 dias antes a 120 depois). Regressão em
+     `motor/tests/test_investigar_contratos.py`.
 - **Causa demonstrada, evidência e causas ainda incertas:** INMET provavelmente bloqueia IP de nuvem (não confirmado).
 - **Verificação:** cada atalho foi usado na série (matérias 124 a 127).
 - **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** `editorial/manual-investigacao-financeira.md`
