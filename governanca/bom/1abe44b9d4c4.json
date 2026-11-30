@@ -1,0 +1,96 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-30T10:28:23+00:00",
+  "base": "c71e469a8538c5cea818fb417bffd2075783800c",
+  "head": "1abe44b9d4c4d7328ea16ea7afaca0e390e69d8a",
+  "commits": [
+    {
+      "sha": "1abe44b9d4c4d7328ea16ea7afaca0e390e69d8a",
+      "autor": "Claude",
+      "data": "2026-11-30T10:20:52+00:00",
+      "titulo": "Retificação de PORTOALEGRE-2026-022: compartilhar no topo",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo92fpuv8wQhsaTD8jdo"
+      ]
+    },
+    {
+      "sha": "b31e9fa62f1fc890a857f5601b619f6f0f55f768",
+      "autor": "Claude",
+      "data": "2026-11-30T10:17:10+00:00",
+      "titulo": "PORTOALEGRE-2026-022: player Ouvir com tempo e velocidade; Siga no Google compacto",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo92fpuv8wQhsaTD8jdo"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo92fpuv8wQhsaTD8jdo"
+    ],
+    "commits_com_ia": 2,
+    "commits": 2
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "936048d64ba565b79fd1824a9f60c693da0502861fd3261c2b2c172e1677e9ee"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro histórico na memória técnica, sem mudança de código."
+  },
+  "memoria": {
+    "commit": "c71e469"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
