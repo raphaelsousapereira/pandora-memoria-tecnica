@@ -1,0 +1,132 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-30T18:37:05+00:00",
+  "base": "086a810cb62c69ee0d8f42aee4e4083496887067",
+  "head": "f55063c10b5017d39642874cbb330c1588c168cb",
+  "commits": [
+    {
+      "sha": "f55063c10b5017d39642874cbb330c1588c168cb",
+      "autor": "Claude",
+      "data": "2026-11-30T18:36:43+00:00",
+      "titulo": "Memória: junta a main, renumera 022-024 para 023-025 (ID 022 já usado na main) e acrescenta PORTOALEGRE-2026-026",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "76c58eaf812cd822fb5c04cd2b32af2a2fbbca95",
+      "autor": "Claude",
+      "data": "2026-11-30T01:54:20+00:00",
+      "titulo": "Governança: registra o BOM da atualização de PORTOALEGRE-2026-022 e 024",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "ce17d6e7e398ffcb8158e6293e56e5bde7f15131",
+      "autor": "Claude",
+      "data": "2026-11-30T01:54:15+00:00",
+      "titulo": "Memória: atualiza PORTOALEGRE-2026-022 (correção publicada) e 024 (testes da ferramenta em iluminação, podas e DMAE)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "11faa3e77871eda3b3d23c7defeac8c37e2d0018",
+      "autor": "Claude",
+      "data": "2026-11-29T22:48:28+00:00",
+      "titulo": "Governança: registra o BOM de PORTOALEGRE-2026-022 a 024",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    },
+    {
+      "sha": "ed95f4720de95bbe2b02952cb9371f6bb8275675",
+      "autor": "Claude",
+      "data": "2026-11-29T22:48:28+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-022 a 024, investigação financeira (estornos por empenho, reposição, fontes)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 5,
+    "commits": 5
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "96c1bca94760d4d7e93b609ec8a380c3ceb81f78b7538e6c7b185b9490e9e04a"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem mudança de código neste repositório."
+  },
+  "memoria": {
+    "commit": "086a810"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
