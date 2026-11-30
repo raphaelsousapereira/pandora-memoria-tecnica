@@ -1196,3 +1196,44 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   rodar `php wordpress/testes/ponte_teste.php <pacote_antigo> <pacote_novo>` e exigir só "navegacao".
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR deste ramo em
   porto-alegre-em-dados; confirmação: editor-chefe.
+
+## 2026-11-30 · PORTOALEGRE-2026-028 · Lei sem o número que a Prefeitura atribui a ela (Zona Rural, LC 775/2015); texto de lei antiga fora do SAPL
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; apuração e coletor
+  `coletores/documentos_oficiais.py`; sessão em nuvem; commits dfa919c e ce68049 (ramo
+  `claude/google-drive-conectado-khcqdt`); horário de Brasília.
+- **Pedido e critério observável de aceite:** página-mãe "Porto Alegre rural" com o tamanho da zona rural em fonte
+  primária. Aceite: cada número com fonte baixada e registrada no MANIFESTO.
+- **Memória consultada antes da mudança (commit e IDs):** MEMORIA.md@d03781e; PORTOALEGRE-2026-003 (Banco de
+  Imagens), -015 (bairros do Censo 2022), -016 (Carta de Serviços × página própria).
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** circulavam 30%, 8,28% (4 mil ha) e "segunda" ou
+  "terceira maior zona rural entre as capitais". Esperado: a lei confirmar a área. Observado: a LC 775/2015 delimita a
+  zona por SUBUEUs da Macrozona 8 e um anexo esquemático, sem área nem porcentagem.
+- **Hipóteses em ordem e teste que diferencia cada uma:** (1) o número está na lei → ler o texto integral; (2) está em
+  página oficial com método → procurar em prefeitura.poa.br; (3) é estimativa repetida → comparar datas e fontes.
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:** API do SAPL
+  (`legislacao.portoalegre.rs.gov.br/api/norma/normajuridica/?numero=775&ano=2015`) responde, mas `texto_integral` é
+  só o Anexo (PDF de 1 página, imagem) e `Norma_775_..._1.html` é uma página de links vazia. leismunicipais.com.br dá
+  403. O texto está na republicação do DOPA: `dopaonlineupload.procempa.com.br/dopaonlineupload/1584_ce_144352_1.pdf`.
+  O "30%" do documento de turismo (2019) é a área dos 11 bairros da rota, não a zona.
+- **Causa demonstrada, evidência e causas ainda incertas:** o número 4 mil ha / 8,28% é da Prefeitura (notícias de
+  07/03/2024 e 26/09/2025), sem método; o ranking entre capitais não tem fonte em nenhum texto. Incerto: como os
+  4 mil ha foram medidos.
+- **Correção exata, arquivos, configurações e condições de aplicação:** texto atribui o número à Prefeitura, diz que a
+  lei não o traz e não afirma o ranking. Fotografias em `dados/bruto/documentos/` (`lc-775-2015-*`, `pmpa-*`,
+  `smamus-reserva-lami`). Página de www2.portoalegre.rs.gov.br (`acessibilidade_smarty`) baixa como casca vazia em
+  ISO-8859-1: descartada do MANIFESTO antes do commit.
+- **Verificação de implementação, build, runtime e jornada do usuário:** `verificar_site.py` 0 erro,
+  `verificar_dados.py` 0 erro, Narrativa 75/100, GEO 93; captura em 1280 px e 390 px.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** sites de quatro propriedades dos Caminhos
+  Rurais deram erro de DNS desta máquina; nenhuma propriedade publica preço. Câmara (camarapoa.rs.gov.br) recusou
+  conexão (reset).
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** se a Prefeitura publicar método ou arquivo vetorial
+  da zona, trocar a frase "não informa como foi medido".
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** lei municipal anterior a ~2017:
+  pegar `observacao` da API do SAPL (traz a republicação) e buscar o PDF no `dopaonlineupload`. Legenda do Banco de
+  Imagens (`/imagem/<id>`) traz fato datado mais recente que as notícias (2ª edição do Festival Primavera Rural,
+  12 propriedades, 15–18/10/2026).
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** ramo
+  `claude/google-drive-conectado-khcqdt` em porto-alegre-em-dados; matéria em revisão, não publicada; confirmação:
+  editor-chefe.
