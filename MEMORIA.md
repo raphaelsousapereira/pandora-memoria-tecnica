@@ -1154,3 +1154,45 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - Recuperação, efeitos colaterais e como reconhecer regressão: se um quadro "Termos desta matéria" sumir, ou se a Ponte marcar "texto" depois de mexer só em âncoras, procure no diff do `site/dist` um `class="ligacao"` no lugar de um `class="termo"`.
 - Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: antes de acrescentar uma âncora, faça `grep -i "<frase>" wordpress/glossario.json`. Depois de gerar, rode o teste sem aplicar da Ponte: só "navegacao" é aceitável numa mudança de âncoras. Se acontecer de novo, faça `ligacoes.ligar` pular frases contidas em termos do glossário.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: commits 539c2f2/5bd3ba4 em porto-alegre-em-dados e e83a966 em porto-alegre-em-dados-publicado; aplicado em 30/11/2026; confirmação do editor pendente.
+
+## 2026-11-30 · PORTOALEGRE-2026-027 · "Atualizado em" de hoje em 44 matérias que só mudaram de layout; achabilidade e "jornalismo independente"
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; PANDORA Ponte (`wordpress/ponte-wpcode.php`,
+  snippet WPCode #190), rodapé (#65), Yoast (títulos e descrições), home (post 8). Ramo
+  `claude/siga-porto-alegre-layout-jfgocf`, commits `a955261`, `b6d744e`, `e9a81f8`. Fuso: horário do WordPress (UTC-3).
+- **Pedido e critério observável de aceite:** "jornalismo editorial independente" em todas as páginas e achável no Google
+  e em IA; auditoria técnica contra concorrentes; corrigir as datas "Atualizado em" que mudaram só por layout.
+- **Memória consultada antes da mudança (commit e IDs):** main `c71e469` e `3dbe51d`; PORTOALEGRE-2026-006, -014, -022.
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** depois da troca de layout (PORTOALEGRE-2026-022), 44
+  matérias passaram a mostrar "Atualizado em 30/11/2026" sem mudança de texto. A Ponte v3 classificou como "texto".
+  Auditoria: o Google mostrava ~5 páginas do domínio; 14 posts com descrição "por Raphael Sousa Pereira…" (o Yoast
+  pega o começo do conteúdo, que é o bloco de autoria); 180 páginas e editorias sem descrição; home com 188 KB de foto
+  em base64; sem cache de página.
+- **Hipóteses em ordem e teste que diferencia cada uma:** (1) md5 editorial não ignora o layout: testado com
+  `materias.json` antes/depois (704270e → main) e pacote antigo/novo da caixa; (2) sobrava a `figure.foto-materia`
+  retirada antes (repetia a imagem destacada; snippet 510 a esconde) — sem ela, zero diferenças.
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:** API REST pública dá 406 (mod_security)
+  com muitas requisições: ler pelo WP-CLI do WPVibe. WP-CLI emulado não aceita `--regex` nem `eval`: trocas grandes e
+  correção em lote foram por snippet PHP de uso único (nasce desligado; o editor ativa; grava relatório em
+  `wpvibe_task_*`). Atualizar snippet PHP existente (#190) o deixa desligado até o editor reativar.
+- **Causa demonstrada, evidência e causas ainda incertas:** `pandora_ponte_md5_editorial` só ignorava carrossel, Leia
+  também e `a.ligacao`. Incerto: quantas páginas o Google indexou (sem Search Console).
+- **Correção exata, arquivos, configurações e condições de aplicação:** Ponte v3.1 ignora `nav.compartilhar`,
+  `div.pad-ferramentas`, `aside.siga-google`, `a.pad-siga`, `figure.foto-materia`, `<style>` e `<script>` não JSON-LD,
+  e normaliza espaços; testes em `wordpress/testes/ponte_teste.php`. Datas: `wordpress/datas-editoriais-uso-unico.php`
+  (snippet #2864) percorreu as revisões e voltou `post_modified` e `yoast_indexable.object_last_modified` para quando o
+  texto atual apareceu (31 voltaram para 27–29/11; 13 já em 29/11; 1 mudou de verdade hoje). Yoast: título/descrição
+  da home com a frase; `metadesc-page = %%excerpt%%`; `metadesc-tax-category = %%term_description%% Jornalismo editorial
+  independente sobre Porto Alegre.`; `_yoast_wpseo_metadesc` em 14 posts (WP-CLI precisa de `--force`). Rodapé e
+  NewsMediaOrganization com a frase e `slogan`. Foto da colunista: recorte 112 px (mídia 2730) no lugar do base64.
+- **Verificação de implementação, build, runtime e jornada do usuário:** páginas no ar com título, descrição, rodapé e
+  `dateModified` novos; Ponte reativada responde "diferente (navegacao)" num teste sem gravar.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** descrição das fichas de dados sai com frase
+  repetida ("O número…"): falta a Ponte mandar um resumo próprio. Cache de página não instalado (decisão do editor).
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** relatório das datas em `wpvibe_task_datas1_relatorio`
+  (antes/depois por post). Regressão: "Atualizado em" de hoje depois de sincronizar só layout. Outra sessão
+  (`claude/eager-mayer-shmsa6`) muda a Ponte: precisa juntar a v3.1 antes de publicar.
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** antes de trocar layout em massa,
+  rodar `php wordpress/testes/ponte_teste.php <pacote_antigo> <pacote_novo>` e exigir só "navegacao".
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR deste ramo em
+  porto-alegre-em-dados; confirmação: editor-chefe.
