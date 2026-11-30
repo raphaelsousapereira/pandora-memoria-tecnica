@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-30T20:26:55+00:00",
+  "base": "3dbe51d234fbe72080c0881a92bbe8570115018c",
+  "head": "003928e85611bb1a7b988c23fa4008e1b057a17f",
+  "commits": [
+    {
+      "sha": "003928e85611bb1a7b988c23fa4008e1b057a17f",
+      "autor": "Claude",
+      "data": "2026-11-30T20:26:42+00:00",
+      "titulo": "PORTOALEGRE-2026-027: datas por layout, Ponte v3.1 e auditoria de achabilidade",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo92fpuv8wQhsaTD8jdo"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo92fpuv8wQhsaTD8jdo"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "bd528d93dc239f3f2a1bcc127bea01d6ccfaf4df4a2cadaf8f954a508908333e"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro histórico na memória técnica, sem mudança de código."
+  },
+  "memoria": {
+    "commit": "3dbe51d"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
