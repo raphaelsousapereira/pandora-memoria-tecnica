@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-01T03:06:31+00:00",
+  "base": "49213678185a6b4e274031cb8fb719001fe20e4d",
+  "head": "c7ad1cc14e8246bbd78de942f3a16577169feddf",
+  "commits": [
+    {
+      "sha": "c7ad1cc14e8246bbd78de942f3a16577169feddf",
+      "autor": "Claude",
+      "data": "2026-12-01T03:06:18+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-029 (SIDRA separa favelas em variáveis diferentes)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "7bd0019b87a16ef6ac6e315ae9824e0c8d8974d2c47eecc62a8ff140a4d66b90"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem mudança de código neste repositório."
+  },
+  "memoria": {
+    "commit": "4921367"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
