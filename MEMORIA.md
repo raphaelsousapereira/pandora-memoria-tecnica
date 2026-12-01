@@ -1266,3 +1266,37 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - em qualquer tabela do SIDRA, liste o nome completo de todas as variáveis antes de consultar;
   - confira o total do município com um segundo arquivo.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: matéria 135 em revisão, sem publicação; confirmação do editor pendente.
+
+## 2026-12-01 · PORTOALEGRE-2026-030 · Nome de bairro com caractere de controle ("Mont\x92Serrat"): arquivo do IBGE em cp1252 lido como latin-1; Alma v4.6
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados:
+  - `tratamento/pavimentacao_poa.py`;
+  - `tools/verificar_dados.py`, `tools/conferir_contas.py`;
+  - `editorial/alma-pandora.md` v4.6.
+
+  Ramo claude/gallant-bohr-76ib6p, criado a partir de claude/eager-mayer-shmsa6 (v4.5); horário de Brasília.
+- Pedido e critério observável de aceite: Alma v4.6 a partir do guia *Fluxo de trabalho com dados* (Escola de Dados, 2020):
+  - biografia do dado nas fichas de fonte;
+  - completude por bairro;
+  - contas que enganam;
+  - gráficos e "Como fizemos";
+  - checagens automáticas que rodam no `verificar_dados.py` e nos testes.
+- Memória consultada antes da mudança (commit e IDs): main 2dfdf70; PORTOALEGRE-2026-002 (composição), 024 (definição de unidade), 029 (metadados do SIDRA).
+- Sintoma, ponto de reprodução, comportamento esperado e observado: na primeira execução da checagem nova de caracteres de controle em `dados/tratado/`, o código 4314902044 apareceu como `Mont\x92Serrat` em `poa-pavimentacao-bairros.csv`, na ficha `pavimentacao-bairros-poa` e na tabela da matéria 135 (já publicada, post 3270). O esperado era "Mont'Serrat".
+- Hipóteses em ordem e teste que diferencia cada uma: (1) erro na fonte; (2) codificação errada na leitura. Teste: 0x92 é o apóstrofo tipográfico (’) no cp1252 e um caractere de controle C1 no latin-1. Ler o arquivo em cp1252 dá o nome certo, o que confirma a hipótese 2.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: troca de `encoding="latin-1"` por `"cp1252"` e de ’ por ' no nome; tratamento e ficha recalculados, com os números iguais.
+- Causa demonstrada, evidência e causas ainda incertas: os CSVs por bairro do FTP do IBGE (entorno 2022) vêm em cp1252. O latin-1 não falha: ele aceita todo byte, por isso o erro passa em silêncio.
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - `tratamento/pavimentacao_poa.py` passa a ler em cp1252;
+  - o HTML da matéria 135 foi corrigido no repositório;
+  - `verificar_dados.py` agora reprova:
+    - tabela tratada com caractere de controle;
+    - tabela com a coluna `bairro` fora de `dados/tratado/cobertura-bairros.json`, ou "completa" sem os 94 bairros (a comparação ignora acento, hífen e apóstrofo);
+    - ficha de fonte sem os cinco campos de biografia.
+- Verificação de implementação, build, runtime e jornada do usuário: `verificar_dados.py` 0 erro; 21 testes de `tools/tests`; motor e `verificar_site` no PR.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: o post 3270 no WordPress continua com o caractere errado até o editor republicar a matéria. Nenhuma outra tabela tratada tinha caractere de controle. O ITBI usa "Menino Deus" e "Montserrat" (grafia do cadastro fiscal), aceitos pela comparação normalizada.
+- Recuperação, efeitos colaterais e como reconhecer regressão: caixa ou losango no lugar de apóstrofo ou de aspas em nome de bairro; `verificar_dados.py` aponta o arquivo e a linha.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - arquivo brasileiro de órgão público com acento estranho: tente cp1252 antes de latin-1;
+  - procure o padrão `[\x80-\x9f]` no resultado.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/47; republicação da matéria 135 pendente do editor.
