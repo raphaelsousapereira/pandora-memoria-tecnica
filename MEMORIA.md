@@ -1196,3 +1196,44 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   rodar `php wordpress/testes/ponte_teste.php <pacote_antigo> <pacote_novo>` e exigir só "navegacao".
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** PR deste ramo em
   porto-alegre-em-dados; confirmação: editor-chefe.
+
+## 2026-11-30 · PORTOALEGRE-2026-028 · Gasto do ano no TCE-RS não bate com o Siconfi; rubrica renomeada no SIGEF; escolas fora do cadastro; fichas novas da Ponte em rascunho
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados, série sobre creche:
+  - `tratamento/educacao_infantil_poa.py`, `educacao_infantil_fila_poa.py`, `educacao_infantil_matriculas_poa.py` e `educacao_infantil_custo_vaga_poa.py`;
+  - `coletores/poa_escolas.py`;
+  - PANDORA Ponte (`/pandora/v1/sincronizar`).
+
+  Ramo claude/eager-mayer-shmsa6, commits a2c7ccc a 838e25e; horário de Brasília.
+- Pedido e critério observável de aceite: série "Quem cuida da creche", com números só de fichas, conferidos com uma segunda fonte, e sem dado pessoal no tratado.
+- Memória consultada antes da mudança (commit e IDs): main d03781e. PORTOALEGRE-2026-023 (estornos e soma por empenho), 025 (encoding das páginas da Prefeitura) e 021/026 (Ponte e links "ligacao").
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  1. **Total maior que o Siconfi.** O total da subfunção 365 somado do arquivo de empenhos do ano saiu maior que o Siconfi (2025: R$ 635,4 milhões contra R$ 607,7 milhões). O arquivo traz também liquidações de restos a pagar de anos anteriores.
+  2. **Rubrica renomeada.** Desde 2024 (SIGEF), vagas de creche compradas por ordem judicial aparecem na rubrica 3.3.90.91.03 com descrições como "SENTENCAS JUDICIAIS MEDICAMENTOS" e "...DE PEQUENO VALOR". A rubrica 3.3.50.43 ("creches comunitárias") inclui repasses a conselhos escolares da rede própria.
+  3. **Dado pessoal.** Os históricos de vaga judicial trazem o nome das crianças.
+  4. **Credor vazio.** Em 2019, R$ 133 milhões aparecem com credor "NAO CADASTRADO".
+  5. **Cadastro velho.** O cadastro de escolas do SIE nos dados abertos é de jan/2025 e não traz 173 das 516 escolas com matrícula em out/2026.
+  6. **Ponte.** A Ponte criou as 7 páginas de ficha novas como **rascunho**: as páginas `/dados/<id>/` davam 404 até `wp post update <ids> --post_status=publish`.
+  7. **Primeira conta somava pagamento.** A primeira soma usou `vl_liquidacao` de todas as linhas. No arquivo do TCE-RS só as linhas L trazem liquidação, então o resultado foi o mesmo, mas filtre `tipo_operacao == "L"` de qualquer forma.
+- Hipóteses em ordem e teste que diferencia cada uma: restos a pagar contra duplicação. Separar o liquidado pelo ano do empenho resolveu: com `ano_empenho == ano_operacao`, 2021 a 2025 batem **centavo por centavo** com o Siconfi (DCA, Anexo I-E, 12.365). As liquidações de restos ficam à parte (2025: R$ 27,8 milhões).
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:
+  - Agrupar pela descrição da rubrica falhou: misturava medicamentos, creche e honorários.
+  - Classificar pelo código (`cd_rubrica`) e conferir o histórico de alguns empenhos por código funcionou.
+  - Classificar escola pelo cadastro falhou (faltavam 173).
+  - Classificar pelo código da escola no SIE funcionou:
+    - abaixo de 1000: rede própria;
+    - 5000 a 6999: conveniadas;
+    - 7000 a 7999 e 9000 a 9999: privadas contratadas.
+
+    A classificação foi conferida com o cadastro e com os credores de compra de vagas e vagas judiciais (86 dos 149 nomes fora do cadastro coincidem).
+- Causa demonstrada, evidência e causas ainda incertas: as causas estão acima. Fica incerto se as faixas de código são regra da Smed ou costume: está nas perguntas abertas da matéria 133. O comportamento da Ponte (página nova de ficha em rascunho) foi observado, mas não lemos o código do plugin.
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - Os tratamentos fazem tudo isso: `educacao_infantil_poa.py` interrompe se o total diferir do Siconfi em mais de 1%, e `educacao_infantil_matriculas_poa.py` interrompe com código de escola fora das faixas.
+  - Os históricos só são lidos para classificar ou contar vagas.
+  - Os números de comunicados oficiais saem das fotografias (`documentos_oficiais.py`) por regex com o trecho de origem, e o tratamento interrompe se o texto mudar.
+  - Coleta mensal do SIE: uma fotografia por mês, sem sobrescrever (tarefa agendada trig_01RRdD6uWrYwQssD67xeTBqu, ramo `coletas/matriculas`).
+- Verificação de implementação, build, runtime e jornada do usuário: `verificar_dados` e `verificar_site` com 0 erro (321 páginas); unittest OK. As matérias 130 a 132 e as 7 fichas foram publicadas e conferidas no ar com curl. As matérias 133 e 134 estão em revisão.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: o custo mensal por vaga judicial é uma estimativa feita com o histórico ("N vagas", "competência <mês>"), usando a mediana e os quartis. O valor por criança das parcerias com OSC não é público.
+- Recuperação, efeitos colaterais e como reconhecer regressão: se o total da subfunção voltar a divergir do Siconfi, procure liquidações de restos a pagar. Se uma página `/dados/<id>/` nova der 404 depois da sincronização, publique o rascunho.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: em qualquer série de gasto por subfunção, compare com o Siconfi antes de escrever. Em qualquer rubrica, liste `cd_rubrica` e descrições lado a lado. Depois de sincronizar fichas novas, liste `/wp/v2/pages?status=draft`.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: commits a2c7ccc, 838e25e e seguintes em porto-alegre-em-dados; pacote 2be5cd2 em porto-alegre-em-dados-publicado; posts 2868 a 2870; páginas 2939 a 2945. Publicado em 30/11/2026; confirmação do editor pendente.

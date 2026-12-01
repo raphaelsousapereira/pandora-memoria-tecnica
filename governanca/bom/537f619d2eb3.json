@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-11-30T21:28:13+00:00",
+  "base": "d03781e834e85fa684fdb522a4215260d0b140aa",
+  "head": "537f619d2eb380eed81299ab2b70046733395461",
+  "commits": [
+    {
+      "sha": "537f619d2eb380eed81299ab2b70046733395461",
+      "autor": "Claude",
+      "data": "2026-11-30T21:28:07+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-028 (gasto do ano x Siconfi, rubrica renomeada no SIGEF, escolas fora do cadastro, fichas novas da Ponte em rascunho)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01PLQo8zTzDH9cHXUGdq7CgS"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "4022e6a2ba7ec54688b1b4ba7b0366226bd104ba6a7532396193b5bd5c73882d"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem mudança de código neste repositório."
+  },
+  "memoria": {
+    "commit": "d03781e"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
