@@ -1267,3 +1267,14 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   comparar o pacote novo com o do `main` (md5 por slug) e listar as publicadas que mudaram.
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** ramo
   `claude/google-drive-conectado-khcqdt` nos dois repositórios; confirmação: editor-chefe.
+
+## 2026-12-01 · Retificação de PORTOALEGRE-2026-029 · Publicação: gerador da home desatualizado e link automático em matéria antiga
+
+- `tools/home_wordpress.py edicoes` recusou: a home publicada tem a editoria "Meio ambiente" (3 matérias), que
+  `site/gerar.py` não conhece; com `--forcar` seriam 59 edições que trocariam o formato de todas as seções, deixariam
+  `<img src="">` e apagariam a seção. Não enviado. Saída usada: `content/search` + `content/edit` com 2 edições no
+  post 8 (cartão `sem-miniatura` da página-mãe e "5 matérias selecionadas" na seção Bairros). Pendência: ensinar a
+  editoria Meio ambiente ao `site/gerar.py`.
+- Teste da Ponte com o pacote inteiro: 30 publicadas "diferente (navegacao)" e uma "diferente (texto)" (post 473, só um
+  link automático "Reserva do Lami"). Sincronizado com `slugs` de todas menos a 473; `post_modified` das antigas
+  conferido sem mudança. O link entra na próxima atualização real da 473.
