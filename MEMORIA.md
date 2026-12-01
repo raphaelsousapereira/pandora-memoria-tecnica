@@ -1237,3 +1237,32 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - Recuperação, efeitos colaterais e como reconhecer regressão: se o total da subfunção voltar a divergir do Siconfi, procure liquidações de restos a pagar. Se uma página `/dados/<id>/` nova der 404 depois da sincronização, publique o rascunho.
 - Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: em qualquer série de gasto por subfunção, compare com o Siconfi antes de escrever. Em qualquer rubrica, liste `cd_rubrica` e descrições lado a lado. Depois de sincronizar fichas novas, liste `/wp/v2/pages?status=draft`.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: commits a2c7ccc, 838e25e e seguintes em porto-alegre-em-dados; pacote 2be5cd2 em porto-alegre-em-dados-publicado; posts 2868 a 2870; páginas 2939 a 2945. Publicado em 30/11/2026; confirmação do editor pendente.
+
+## 2026-12-01 · PORTOALEGRE-2026-029 · SIDRA divide o entorno dos domicílios em "em favelas" e "fora de favelas": uma variável só dá ranking absurdo
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados:
+  - `coletores/ibge.py` e `coletores/ibge_entorno.py`;
+  - `tratamento/pavimentacao_poa.py`;
+  - matéria 135, "Ruas sem asfalto em Porto Alegre".
+
+  Ramo claude/eager-mayer-shmsa6; horário de Brasília.
+- Pedido e critério observável de aceite: comparar a parte de domicílios em rua sem pavimento entre as 26 capitais (Censo 2022, entorno dos domicílios), com o total de Porto Alegre igual ao dos 94 bairros.
+- Memória consultada antes da mudança (commit e IDs): main do dia; PORTOALEGRE-2026-028 (conferir com uma segunda fonte).
+- Sintoma, ponto de reprodução, comportamento esperado e observado: a consulta ao agregado 10172 com só a variável 13548 deu Campo Grande com 87% e Porto Alegre com 31,4% de domicílios em rua sem pavimento, contra 9,1% na soma dos bairros. A variável 13548 é só "em Favelas e Comunidades Urbanas"; a 13549 é "fora". O nome da variável chega cortado em 60 caracteres e esconde o recorte.
+- Hipóteses em ordem e teste que diferencia cada uma: categoria errada contra recorte parcial. Ler o nome completo das variáveis nos metadados e consultar as duas resolveu.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: somar 13548 + 13549 deu Porto Alegre com 50.885 domicílios em rua sem pavimento, contra 50.879 na soma dos bairros (arquivo do FTP), e Campo Grande com 22,3%.
+- Causa demonstrada, evidência e causas ainda incertas: as tabelas da Pesquisa Urbanística do Entorno separam favelas e comunidades urbanas em variáveis diferentes, não em classificação. A diferença de 6 domicílios entre SIDRA e arquivo por bairro não foi explicada (provavelmente arredondamento ou sigilo).
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - o coletor baixa as duas variáveis;
+  - o tratamento soma e interrompe se o total de Porto Alegre divergir da soma dos bairros em mais de 50 domicílios;
+  - os dados por bairro vêm do FTP do IBGE (`Agregados_por_Setores_Censitarios_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/Agregados_por_Bairro_csv/`), que cobre os 94 bairros de Porto Alegre.
+- Verificação de implementação, build, runtime e jornada do usuário: fichas `pavimentacao-bairros-poa`, `pavimentacao-capitais-poa`, `vias-gasto-poa` e `pavimentacao-decisoes-oficiais-poa` calculadas; `verificar_site` com 0 erro (326 páginas).
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: o entorno só foi pesquisado nos setores urbanos selecionados.
+- Outros achados:
+  - O mapa de eixos de logradouros dos dados abertos da Prefeitura não tem atributo de pavimento: essa lacuna está documentada.
+  - Os projetos "infraestrutura viária" mudaram de nome em 2022 ("requalificação" virou "conservação e recuperação").
+- Recuperação, efeitos colaterais e como reconhecer regressão: ranking de capitais com valores acima de 50% para cidades consolidadas é o sinal de recorte parcial.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - em qualquer tabela do SIDRA, liste o nome completo de todas as variáveis antes de consultar;
+  - confira o total do município com um segundo arquivo.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: matéria 135 em revisão, sem publicação; confirmação do editor pendente.
