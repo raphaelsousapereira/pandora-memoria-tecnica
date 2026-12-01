@@ -1237,3 +1237,33 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** ramo
   `claude/google-drive-conectado-khcqdt` em porto-alegre-em-dados; matéria em revisão, não publicada; confirmação:
   editor-chefe.
+
+## 2026-12-01 · PORTOALEGRE-2026-029 · Rascunho novo entra no "Leia também" de matéria publicada; sincronizar só com `slugs`
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** Porto Alegre em Dados; `site/gerar.py`, `tools/publicar.py
+  exportar`, PANDORA Ponte; caixa de saída 4f7214b (ramo `claude/google-drive-conectado-khcqdt`); horário de Brasília.
+- **Pedido e critério observável de aceite:** criar no WordPress os rascunhos de 11 matérias "Em revisão" (série Porto
+  Alegre rural, posts 3078–3088) sem mudar nada no ar. Aceite: só os 11 posts mudam.
+- **Memória consultada antes da mudança (commit e IDs):** PORTOALEGRE-2026-015 (lotes), -021 e -027 ("Atualizado em").
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** o pacote exportado mudou duas matérias publicadas
+  (educação e praias) além das 11 novas: os quadros de relacionadas passaram a apontar para `/bairros/<slug novo>/`,
+  que ainda é rascunho (link quebrado no ar e "Atualizado em" inflado).
+- **Hipóteses em ordem e teste que diferencia cada uma:** diff por matéria entre `pacote.json` do `main` e o novo
+  (md5 de cada item, depois diff do `content`).
+- **Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:** 11 POST `/wp/v2/posts` em paralelo
+  pelo WPVibe: o processo da sessão reiniciou e só o primeiro foi criado; repetidos em lotes de 3–4, todos criados.
+- **Causa demonstrada, evidência e causas ainda incertas:** as relacionadas consideram matérias "Em revisão" do mesmo
+  pacote. Incerto: se é intencional para o momento da publicação conjunta.
+- **Correção exata, arquivos, configurações e condições de aplicação:** sincronizar com `"slugs":[...]` só das matérias
+  novas: o teste sem `aplicar` listou exatamente os 11 posts ("diferente (texto)"); aplicado, 11 "atualizado", status
+  continua draft. As duas publicadas não foram tocadas.
+- **Verificação de implementação, build, runtime e jornada do usuário:** `db query` dos 11 posts: draft, 32–46 KB,
+  imagem destacada; verificar_site 0 erro com as 11 marcadas temporariamente como publicadas.
+- **Cobertura real, simulações, falhas de ambiente e limites da conclusão:** Commons segue 429 (PORTOALEGRE-2026-003);
+  Banco de Imagens sem foto do Santuário Mãe de Deus nem da Capela de Belém Velho.
+- **Recuperação, efeitos colaterais e como reconhecer regressão:** na publicação, sincronizar o pacote inteiro depois de
+  mudar o status para "Publicado"; antes disso, nunca rodar a Ponte sem `slugs` com matérias "Em revisão" no pacote.
+- **Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:** antes de qualquer `sincronizar`,
+  comparar o pacote novo com o do `main` (md5 por slug) e listar as publicadas que mudaram.
+- **Links de evidência revisados, PR, deploy, data e responsável pela confirmação:** ramo
+  `claude/google-drive-conectado-khcqdt` nos dois repositórios; confirmação: editor-chefe.
