@@ -1266,3 +1266,20 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - em qualquer tabela do SIDRA, liste o nome completo de todas as variáveis antes de consultar;
   - confira o total do município com um segundo arquivo.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: matéria 135 em revisão, sem publicação; confirmação do editor pendente.
+
+## 2026-12-01 · Retificação de PORTOALEGRE-2026-027 · A foto de abertura não "saiu do texto": foi para o meio da matéria
+
+- **O que estava errado:** a 027 diz que a `figure.foto-materia` "saiu do texto" por repetir a imagem destacada. Não
+  saiu: depois da troca do "Siga no Google" (PORTOALEGRE-2026-022), `wordpress_envio.corpo_materia` procurava o primeiro
+  `</aside>\n` do conteúdo para inserir a foto. O "Siga" novo é um link (`<a class="pad-siga">`), e o primeiro
+  `</aside>` passou a ser o box "Leia também" no meio do texto: a foto foi publicada 7 a 12 mil caracteres abaixo do
+  topo em 31 matérias, de 30/11 a 1/12/2026.
+- **Como passou:** a comparação pacote antigo × novo removia a `figure` dos dois lados (regra nova do md5 editorial)
+  e eu li a diferença como remoção, sem conferir a posição. Conferir sempre a posição do bloco movido, não só se ele
+  existe.
+- **Correção:** `corpo_materia` insere a foto logo depois do `</a>` do `a.pad-siga` (ou do `aside.siga-google`
+  antigo); teste: em todas as matérias, a `figure` começa até 20 caracteres depois do fim do "Siga". Ponte aplicada em
+  1/12 com "navegação, data mantida" em 30 matérias; a 473 ficou de fora porque outra sessão atualizou o texto dela no
+  WordPress e o repositório desta sessão não tinha a versão nova.
+- **Também nesta data:** post novo criado só com conteúdo provisório fica sem resumo, e o Yoast usa o começo do
+  conteúdo (bloco de autoria) como descrição. Gravar `_yoast_wpseo_metadesc` ao publicar (feito no post 3077).
