@@ -1347,3 +1347,46 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - ausência no SAPL não é prova: confira no DOPA;
   - a cada nova coleta do SAPL, passe os olhos por créditos suplementares, regulamentações e requisições: rendem pauta.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/49 (matéria em rascunho, sem publicação).
+
+## 2026-12-02 · PORTOALEGRE-2026-032 · Tabelas por ZOT do anexo 2 da LUOS: leitura por coluna, ZOT 8 com 13 subáreas e mapa só em imagem
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados; `tratamento/luos_zots_poa.py`,
+  fichas `luos-zots-poa` e `luos-zots-finalidade-poa`; sessão Claude Code na nuvem; commit `4b70c961` do ramo
+  `claude/gallant-bohr-76ib6p`; horário de Brasília (UTC-3).
+- Pedido e critério observável de aceite: matéria da série "Plano Diretor para porto-alegrenses" sobre as 16 zonas,
+  com ficha em tabela HTML (não só arquivo para baixar) e publicada com autor, bio, áudio e compartilhar.
+- Memória consultada antes da mudança (commit e IDs): main `ffc7b20`; PORTOALEGRE-2026-014 e 021 (Ponte e links
+  `ligacao`), 028 (fichas novas pela Ponte).
+- Sintoma, ponto de reprodução, comportamento esperado e observado: no `pdftotext -layout` do anexo 2
+  (`lc-1076-2026-anexos.pdf.gz`), a linha de valores sob "BÁSICO / MÁXIMO / ALTURA MÁXIMA" mistura os afastamentos
+  ("LATERAL: 18%", "FUNDOS: ISENTO") e a taxa de permeabilidade na mesma linha; a primeira leitura gravou
+  "LATERAL: ISENTO 9 m" como altura.
+- Hipóteses em ordem e teste que diferencia cada uma: (1) regex de linha basta: falhou na ZOT 14, em que "Ajuste" e
+  "TDC" ficam em linhas diferentes do "0,5"; (2) casar cada valor com a coluna do cabeçalho pela posição e aceitar na
+  coluna de altura só `\d+(,\d+)?m` ou os textos especiais: deu as 29 tabelas certas.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: o artigo de cada ZOT (arts. 6º a 21)
+  usa "Parágrafo único" na maioria, mas "§ 1º" na ZOT 12 e "A ZOT 16 tem finalidades..." na 16; o regex precisou
+  das três formas.
+- Causa demonstrada, evidência e causas ainda incertas: a tabela do PDF tem colunas que o pdftotext alinha só por
+  espaço. A ZOT 8 se divide em 8.1 Centro Histórico (A a G), 8.2 4º Distrito (A e B) e 8.3 Eixos Estratégicos (A a C)
+  mais 8.3-D Bom Fim e Cidade Baixa; o nome da área está na linha "(fl. N)" logo abaixo do título. A Zona Rural e as
+  Unidades de Conservação não são ZOTs (art. 22). O mapa das zonas (anexo 1) é imagem: não dá para dizer a zona de
+  cada bairro sem o mapa em formato de dados.
+- Correção exata, arquivos, configurações e condições de aplicação: `tratamento/luos_zots_poa.py` lê por coluna, para
+  se faltar uma ZOT ou um coeficiente básico, e grava `dados/tratado/poa-luos-zots.csv`; ZOT 8 e ZOTs 14 a 16
+  conferidas à mão no anexo (8.1-F Cais Mauá: altura da base dos oitões; 8.1-G: órgão do patrimônio; 14 e 15: só ajuste
+  a atividade existente ou TDC do próprio terreno; 16: sem índice máximo).
+- Verificação de implementação, build, runtime e jornada do usuário: `verificar_dados` e `verificar_site` com 0 erro;
+  Ponte em ensaio e depois aplicada (post 3417 "atualizado"; matéria 137 "navegação, data mantida"; páginas 3422 e
+  3423 criadas já publicadas); página no ar com autoria, áudio, compartilhar, as duas fichas e os 8 links internos em
+  200; home com cartão e bloco da série.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: os horários "Publicado em" do site aparecem
+  em UTC (13:19 para 10:19 de Brasília), também na matéria 137; não foi investigado nesta tarefa.
+- Recuperação, efeitos colaterais e como reconhecer regressão: se o anexo for republicado com outro layout, o
+  tratamento para com erro em vez de gravar valor errado.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: para qualquer tabela de anexo em
+  PDF, imprima a linha do cabeçalho e as 8 seguintes com as colunas antes de escrever regex; para a zona por bairro,
+  procure primeiro o mapa das ZOTs em dados abertos (GeoJSON/shape) da Prefeitura.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação:
+  https://portoalegreemdados.com.br/bairros/as-16-zonas-do-novo-plano-diretor-de-porto-alegre-e-o-que-cada-uma-permite/ ;
+  raphaelsousapereira/porto-alegre-em-dados#50; 02/12/2026; confirmação do editor pendente.
