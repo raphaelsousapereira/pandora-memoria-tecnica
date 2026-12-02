@@ -1300,3 +1300,50 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - arquivo brasileiro de órgão público com acento estranho: tente cp1252 antes de latin-1;
   - procure o padrão `[\x80-\x9f]` no resultado.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/47; republicação da matéria 135 pendente do editor.
+
+## 2026-12-02 · PORTOALEGRE-2026-031 · SAPL como fonte de pauta: comunicado diz que o Plano Diretor vale "após a regulamentação", a lei diz 180 dias; 475 atos e nenhum regulamento
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados:
+  - `coletores/sapl_normas.py`;
+  - `tratamento/pdus_regulamentacao_poa.py`;
+  - `dados/fontes/pdus-luos-regulamentos.csv`;
+  - pauta 136 e `editorial/pesquisa-sapl-atos-2026-07-a-11.md`.
+
+  Ramo claude/gallant-bohr-76ib6p; horário de Brasília.
+- Pedido e critério observável de aceite: matéria a partir do comunicado da Smamus de 09/09/2026 ("regras do novo Plano Diretor passam a valer a partir de 2027"), com coleta registrada e aprendizado sobre os dados vistos.
+- Memória consultada antes da mudança (commit e IDs): main 7d8217d; PORTOALEGRE-2026-011 (API do SAPL), 005 (pôlderes).
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  - o comunicado diz que as regras "passam a valer após o período de regulamentação, previsto para o primeiro semestre de 2027";
+  - as LCs 1.075 e 1.076 dizem "entra em vigor em 180 dias, contados da data de sua publicação" (14/07/2026, ou seja, 10/01/2027);
+  - o art. 218 dá até 180 dias depois da vigência para os regulamentos de licenciamento e do CMDUA.
+- Hipóteses em ordem e teste que diferencia cada uma: (1) regulamentos publicados; (2) procedimento provisório; (3) vigência adiada por lei; (4) corrida aos protocolos. Teste das hipóteses 1 e 2: todos os atos do SAPL desde a sanção, com busca nas novas leis pela ementa e pela indexação. A hipótese 3 não foi testada: `sapl.camarapoa.rs.gov.br` deu connect_unreachable no proxy. A hipótese 4 depende de dado não publicado.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:
+  - urllib direto na API caiu com "connection reset" (ws_closed_mid_exchange); curl com `--retry 4 --retry-all-errors` passou;
+  - o coletor usa `comum.baixar`, que repete com espera.
+  - O regex automático de "regulament|decreto|lei específica" pega 60 artigos, mas mistura exigência com menção (ex.: o art. 1 da LUOS "regulamenta o uso do solo"). Foi preciso classificar à mão, numa tabela que o tratamento confere: o tratamento para se surgir artigo sem classe.
+- Causa demonstrada, evidência e causas ainda incertas:
+  - de 14/07 a 27/11/2026, 475 atos (193 decretos, 122 leis, 8 LCs) e 0 citam as novas leis;
+  - 20 artigos pedem ato obrigatório do Executivo (12 PDUS, 8 LUOS), 14 pedem ato condicional e 9 pedem lei específica;
+  - 3 decretos ainda mudam o regime pela LC 434/1999 (todos de AEIS).
+  - Incerto: minutas internas não publicadas; atos depois de 27/11 (o SAPL anda atrás do DOPA).
+- Correção exata, arquivos, configurações e condições de aplicação: coletor novo (uma fotografia por data de coleta, `normas-desde-<data>-coleta-<data>.json.gz`), ficha `pdus-regulamentacao-poa`, matéria em rascunho.
+- Verificação de implementação, build, runtime e jornada do usuário: `verificar_dados` 0 erro (72 tabelas); `verificar_site` 0 erro (328 páginas); testes do motor e de tools OK.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: a busca usa ementa e indexação, não o texto integral; a Câmara ficou inacessível.
+- Recuperação, efeitos colaterais e como reconhecer regressão:
+  - corrigi no meio da apuração uma leitura apressada: o Decreto 23.810 (pôlderes 7 e 8) é requisição de **imóveis**, não de serviço, e não explica o contrato das obras civis que falta no LicitaCon (PORTOALEGRE-2026-005);
+  - ler a ementa inteira antes de ligar um ato a uma lacuna.
+- Achados com valor para outras pautas (detalhe em `editorial/pesquisa-sapl-atos-2026-07-a-11.md` no projeto):
+  - 61 decretos de créditos suplementares somam R$ 1,35 bilhão na ementa em quatro meses e meio (valor bruto: anulação compensa parte);
+  - Decreto 24.008: regularização da dívida do Estado com o DMAE;
+  - LC 1.077 e Decreto 23.895: POAISS (arrecadação do ISS);
+  - Decreto 23.869: CIPE monitora o PLACON (matéria publicada);
+  - Lei 14.618: crédito da Caixa para a Estação de Transbordo (série lixo);
+  - Decreto 23.903: EMEI nova (série creche);
+  - decretos 23.810, 23.952 e 24.018: requisição de imóveis nos pôlderes, prorrogada duas vezes;
+  - 56 leis de nome de rua: volume alto, pouco valor.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - comunicado com data de vigência ou "a partir de": abra o artigo de vigência da lei antes de repetir a data;
+  - para saber se algo foi regulamentado, rode `coletores/sapl_normas.py --desde <sanção>` e filtre a ementa pelo número da lei;
+  - ausência no SAPL não é prova: confira no DOPA;
+  - a cada nova coleta do SAPL, passe os olhos por créditos suplementares, regulamentações e requisições: rendem pauta.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/49 (matéria em rascunho, sem publicação).
