@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-02T13:25:34+00:00",
+  "base": "ffc7b20d7fce673988aa1a59afae5db8305324c8",
+  "head": "45592e34da6814dd4b60ad6f7bb5013d71a7540a",
+  "commits": [
+    {
+      "sha": "45592e34da6814dd4b60ad6f7bb5013d71a7540a",
+      "autor": "Claude",
+      "data": "2026-12-02T13:25:33+00:00",
+      "titulo": "memória: PORTOALEGRE-2026-032 (tabelas por ZOT do anexo 2 da LUOS)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "8548cb4a18929529eabe4a9913281270327f852aef27756e55641d212e0ec052"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem código."
+  },
+  "memoria": {
+    "commit": "ffc7b20"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
