@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-01T21:45:20+00:00",
+  "base": "2dfdf7017a8da578f45786bf6e55d9f24528d13c",
+  "head": "aa802a8a57aadd55beb8f3c851a171901eabad3d",
+  "commits": [
+    {
+      "sha": "aa802a8a57aadd55beb8f3c851a171901eabad3d",
+      "autor": "Claude",
+      "data": "2026-12-01T21:45:11+00:00",
+      "titulo": "PORTOALEGRE-2026-030: cp1252 lido como latin-1 (Mont\\x92Serrat) e checagens da Alma v4.6",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "4d041ab7151f5c6999b20b568970ebff549c4753dd9249384ecb6ba50db87d5c"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "acréscimo de entrada em MEMORIA.md seguindo MODELO.md, sem mudança de código."
+  },
+  "memoria": {
+    "commit": "2dfdf70"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
