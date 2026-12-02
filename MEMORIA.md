@@ -1347,3 +1347,37 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - ausência no SAPL não é prova: confira no DOPA;
   - a cada nova coleta do SAPL, passe os olhos por créditos suplementares, regulamentações e requisições: rendem pauta.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/49 (matéria em rascunho, sem publicação).
+
+## 2026-12-02 · POLITICAS-2026-001 · Motores do PANDORA não coletam na nuvem do Claude ("DNS não resolvido"); política interna de uso de IA nasce como produto avulso
+
+- Projeto, componente, ambiente, revisão e fuso horário: pandora-cloud, `engine/pandora_web.py`, `engine/PANDORA_POLITICAS.py` 1.1.0 e motor novo `engine/PANDORA_POLITICA_IA.py` 1.0.0; sessão Claude Code na nuvem (ambiente `pandora-cloud`, rede limitada); main 06febf1; horário de Brasília.
+- Pedido e critério observável de aceite: auditar o site de um lead com os motores do PANDORA; depois, ter o produto "Política de uso de IA e LGPD" (avulso, sem advogado, treinamento na v1, setores advocacia, saúde e contabilidade). Aceite: SPEC-POLIA-1 a 10 em `pandora-cloud/specs/2026-12-politica-uso-ia.md`.
+- Memória consultada antes da mudança (commit e IDs): MEMORIA.md@ffc7b20; nenhuma entrada sobre `PANDORA_COLETA_PROXY`, PANDORA POLÍTICAS ou política interna de IA.
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  - `python engine/PANDORA_GEO_SCORE.py --url https://<site>/` caiu com `pandora_web.FetchError: DNS não resolvido: <host>`, mesmo com o host liberado na rede do ambiente e `curl` respondendo 200.
+  - Antes de liberar o host, o `curl` recebia `403 Forbidden (agent proxy: no rule or network setting allows this host)`.
+- Hipóteses em ordem e teste que diferencia cada uma:
+  1. host fora da lista da rede: `curl -sI` dá 403 do proxy (era, no começo);
+  2. o motor resolve o nome sozinho e não passa pelo proxy: `curl` 200 e motor "DNS não resolvido" ao mesmo tempo (era, depois de liberar o host).
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:
+  - liberar o host em `update_environment` (`<dominio>` e `www.<dominio>`): `curl` passou, motor não;
+  - ler `pandora_web._proxy()`: o coletor só usa proxy se `PANDORA_COLETA_PROXY=http://host:porta` estiver definido.
+- Causa demonstrada, evidência e causas ainda incertas: a sessão na nuvem não tem DNS direto; toda saída passa pelo proxy em `HTTPS_PROXY`. Sem `PANDORA_COLETA_PROXY`, o `pandora_web` resolve o nome localmente e falha. Com `PANDORA_COLETA_PROXY=$HTTPS_PROXY`, GEO Score, Porteiro e Schema Audit rodaram (4 de 4 páginas).
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - na sessão: `export PANDORA_COLETA_PROXY=$HTTPS_PROXY` antes de rodar qualquer motor que colete;
+  - o host do site também precisa estar na rede do ambiente.
+  - Atenção: `PANDORA_SCHEMA_AUDIT.py` grava com `--out` (não aceita `--json`); `PANDORA_PORTEIRO.py` recebe a URL como argumento posicional.
+- Achados do produto novo (política interna de uso de IA):
+  - o `uso_ia` do PANDORA POLÍTICAS só audita a página pública; não escrevia política nem tratava do uso interno;
+  - a base citava "PL 2.338/2023 em tramitação" e só as diretrizes do Google. Em 02/12/2026 o PL segue na Câmara ("Aguardando Parecer"), não é lei. Base nova: LGPD, Res. CD/ANPD 30/2025, CFM 2.454/2026, OAB Rec. 001/2024;
+  - saúde que declara IA no atendimento passa a ter `uso_ia` obrigatória (CFM 2.454/2026: paciente informado);
+  - erro evitado: as "ações educativas" estão no caput do art. 50 da LGPD; o § 2º, I, g trata de plano de resposta a incidentes;
+  - erro evitado: a política pública prometia "identificamos imagens" e "atendimento automático" mesmo sem essas atividades declaradas. A promessa pública só entra quando a interna tem a regra (teste `Publica.test_so_promete_o_que_a_interna_define`);
+  - não confirmados (não usar sem conferir na fonte oficial): guia final da ANPD sobre IA em 2026; prazo de 180 dias da CFM 2.454/2026.
+- Verificação de implementação, build, runtime e jornada do usuário: `tests/test_politica_ia.py` (23 testes, 38 subtestes) e `tests/test_cloud_engine_smoke.py` aprovados; portão da governança APROVADO; CI local completo no PR do pandora-cloud. Sem tela no portal nesta versão (só linha de comando).
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: respostas sintéticas nos testes; nenhuma empresa real usou o produto ainda. Não é parecer jurídico.
+- Recuperação, efeitos colaterais e como reconhecer regressão: `analisar` do PANDORA POLÍTICAS agora passa os setores para `conferir` e `sintese`; quem chama `conferir(pid, texto)` sem setores mantém o comportamento antigo. Regressão: `uso_ia` de saúde volta a "esperada" mesmo com "triagem com inteligência artificial" na home.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - motor do PANDORA com "DNS não resolvido" na nuvem: `echo $HTTPS_PROXY`, `curl -sI https://<host>/`; 403 do proxy → liberar host; 200 → `PANDORA_COLETA_PROXY=$HTTPS_PROXY`;
+  - mudou lei ou norma de conselho: subir `CATALOGO_VERSAO` e `CONFERIDO_EM` no `PANDORA_POLITICA_IA.py` e gerar de novo.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: pandora-cloud, ramo `claude/determined-meitner-pbxhvo`, commit c77f84a (PR a abrir com aprovação do operador); sem deploy.
