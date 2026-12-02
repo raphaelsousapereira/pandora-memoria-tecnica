@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-02T01:59:26+00:00",
+  "base": "7d8217d0332daf4a3a2f8d4c659bacbfc67ab4c6",
+  "head": "1e430bd87535175fd368c568cbb2acb00775957a",
+  "commits": [
+    {
+      "sha": "1e430bd87535175fd368c568cbb2acb00775957a",
+      "autor": "Claude",
+      "data": "2026-12-02T01:59:19+00:00",
+      "titulo": "PORTOALEGRE-2026-031: SAPL como fonte de pauta; vigência do Plano Diretor e pistas dos 475 atos",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "a24bf4be06808a311443d95fd14bd8715b349c90e8be7007ff96e91bae3c73f4"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "acréscimo de entrada em MEMORIA.md seguindo MODELO.md, sem mudança de código."
+  },
+  "memoria": {
+    "commit": "7d8217d"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
