@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T12:32:54+00:00",
+  "base": "13042b7a8675b9cb9db9d1c24f05b9cc6cf23155",
+  "head": "f1d967d9f1d57d4498f34bdae7a6636d680d1c56",
+  "commits": [
+    {
+      "sha": "f1d967d9f1d57d4498f34bdae7a6636d680d1c56",
+      "autor": "Claude",
+      "data": "2026-12-03T12:32:47+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-033 (trava 10 da Alma e teste A/B do cérebro)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfS5r18ewzDUycrTxEj"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfS5r18ewzDUycrTxEj"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "ba52ea531b0c9dd7c25787f2e3b702e12364b93073745e594e81a5e302fb7f1b"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "entrada de memória técnica seguindo MODELO.md, sem mudança de código."
+  },
+  "memoria": {
+    "commit": "13042b7"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
