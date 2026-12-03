@@ -1,0 +1,80 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T04:23:02+00:00",
+  "base": "13042b7a8675b9cb9db9d1c24f05b9cc6cf23155",
+  "head": "1c80da74a987e8affd104ac63ade77d08038fd99",
+  "commits": [
+    {
+      "sha": "1c80da74a987e8affd104ac63ade77d08038fd99",
+      "autor": "raphaelsousapereira",
+      "data": "2026-12-03T04:23:02Z",
+      "titulo": "memória: PORTOALEGRE-2026-033 agente Alma e comando perguntar",
+      "agentes_ia": [
+        "Copilot"
+      ],
+      "sessoes": []
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Copilot"
+    ],
+    "sessoes": [],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "ee3a175585977dcf8c01e93dbf5d76cabe006dff3ce4ce23e07336404b64ca7a"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "acréscimo de entrada em MEMORIA.md, sem código."
+  },
+  "memoria": {
+    "commit": "13042b7a8675b9cb9db9d1c24f05b9cc6cf23155"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
