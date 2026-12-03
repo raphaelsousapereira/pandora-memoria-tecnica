@@ -2,6 +2,8 @@
 
 Índice adicional: ENCONTROS-2026-001 · reuniões · gravação longa · reenvio · decisões · fatos editoriais.
 
+Índice Dora: DORA-2026-001 · roteamento por tema · plural e feminino · continuação "e agora?" · variação da nota por módulo · scores_json · cdn.jsdelivr.net bloqueado no proxy.
+
 Índice pesquisável: AUDIO-2026-001 · Dora · microfone oculto · Render live · Whisper · feature flag · Chromium · transcrição em português. Acrescente os próximos projetos ao índice e ao final do arquivo.
 
 Índice Porto Alegre em Dados: PORTOALEGRE-2026-001 · WPVibe 526 · SSL de site novo · PORTOALEGRE-2026-002 · ITBI · m² por bairro · efeito de composição · prédios novos · PORTOALEGRE-2026-003 · Wikimedia Commons 429 · Banco de Imagens da Prefeitura · PORTOALEGRE-2026-004 · tempo de leitura inflado · gerador não determinístico · CSV CRLF · GEO-2026-001 · GEO Score editorial · falsos negativos do medidor · PORTOALEGRE-2026-005 · LicitaCon DMAE 54907 · contrato não localizado · valor de comunicado divergente · PORTOALEGRE-2026-032 · site/dist difere do gerador · rodapé sem gerar.py · link para página só do WordPress · cérebros especializados · lições com prova.
@@ -1382,6 +1384,46 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - mudou lei ou norma de conselho: subir `CATALOGO_VERSAO` e `CONFERIDO_EM` no `PANDORA_POLITICA_IA.py` e gerar de novo.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: pandora-cloud, ramo `claude/determined-meitner-pbxhvo`, commit c77f84a (PR a abrir com aprovação do operador); sem deploy.
 
+## 2026-12-01 · DORA-2026-001 · Dora errava o tema da pergunta, ignorava "e agora?" e não explicava a queda da nota
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** `pandora-cloud`, `pandora_cloud/assistant_guidance.py`, `assistant_context.py` e `dora_learning.py`; sessão Claude Code na nuvem; trabalho em 2026-11-19, merge com o main `06febf1` em 2026-12-01; PR #238; horários em UTC.
+- **Pedido e critério observável de aceite:** deixar a Dora mais inteligente sem IA paga, em cinco itens (`specs/2026-11-dora-inteligencia.md`, SPEC-DORA-1…5): testes da Dora rodando, tema certo para plural/feminino, continuação da conversa, temas das ferramentas existentes e explicação da variação da nota.
+- **Memória consultada antes da mudança (commit e IDs):** consulta feita só no fechamento, `MEMORIA.md@2dfdf70`, porque o acesso ao repositório da memória foi liberado em 2026-12-01. IDs: DIAGNOSTICO-2026-001, GOVERNANCA-2026-001, AUDIO-2026-001. Primeiro teste: tabela de perguntas → tema esperado em `tests/test_dora_inteligencia.py`.
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** 31 perguntas comuns passadas a `guide()`:
+  - "Minha marca é citada pela IA?" ia para **ficha**;
+  - "Quanto custa o plano?" ia para **relatórios**;
+  - "Qual a diferença entre SEO e GEO?" ia para **google**;
+  - "Meu site é lento?" e "O GPTBot consegue acessar meu site?" iam para **site**;
+  - "E agora?" e "Pode detalhar?" davam a resposta genérica.
+  - "Por que minha nota caiu?" só repetia a nota mais recente.
+- **Causa demonstrada:**
+  1. O roteador escolhia o tema pela palavra-chave mais longa achada como trecho do texto. "citada" não casava com "citado" nem "citações" com "citacao", e "marca" (5 letras) vencia "ia" (2).
+  2. O histórico (4 mensagens) chegava ao servidor, mas só o modo IA do administrador o usava.
+  3. O contexto lia só a última auditoria. A nota por módulo existe em `report_jobs.scores_json`, mas a Dora não lia.
+  4. 13 testes da Dora quebrados no main desde o #236: o dublê de `_tx` devolvia `object()` sem `execute` (`dora_learning.initialize`), e os testes de anexos usavam IDs que não passam no padrão hexadecimal.
+- **Correção exata:**
+  - Palavras sem acento, no singular e no masculino (`_stem`), expressões valendo pelo número de palavras, `*` para prefixo, cumprimentos valendo 0,1.
+  - Continuação herda o tema da última pergunta do histórico com tema reconhecido e responde com `MORE[tema]`. O texto do histórico só escolhe o tema; nunca entra na resposta.
+  - `assistant_context.audit_history` lê as duas últimas auditorias concluídas. `score_change_answer` lista os módulos que mais caíram e subiram, avisa quando os módulos medidos diferem e esconde do cliente os motores `ADMIN_ONLY`.
+  - Temas novos: porteiro, velocidade (último PageSpeed), paa, schema, entidade, sentimento, temas, youtube, plugins, conceito (GEO) e planos, sem preços. Links de páginas só do administrador ficam em `ADMIN_TOPIC_LINKS`.
+- **Achados fora da Dora, corrigidos no mesmo PR:**
+  - `page_question` tratava "Minhas páginas têm o que faz a IA citar?" como busca de slug, porque "citar" faltava em `_OTHER_TOPICS`. Quebrava `test_citabilidade` no main.
+  - `temas_studio` ordenava as perguntas de cada tema pelo id aleatório: `test_temas.test_guardar_ideias_cria_tema` falhava em 6 de 20 rodadas no main. Ao juntar, o main já tinha a mesma correção, e ficou a versão dele.
+  - Cópia `packages/pandora_grafismo/.../web.py` fora de sincronia com a fonte (sem `allow_url`): o passo `sync.py --check` derrubava o job `test` do Actions antes dos testes unitários, também no main `06febf1`.
+- **Verificação:**
+  - `unittest discover`: 2012 testes, só o `test_pandora_ux_visual` (exige Playwright) com erro.
+  - CI local em `c8e41b2`: 11 aprovados, 1 falha. Foi o `workspace-browser` no passo de login, porque o proxy desta sessão bloqueia `cdn.jsdelivr.net`. Os mesmos testes passaram com o SDK do Supabase baixado do npm, de SRI idêntico.
+  - No GitHub Actions do PR, todos os jobs de navegador passaram, inclusive `workspace-browser`.
+- **Cobertura real e limites:**
+  - Nenhuma chamada a IA; tudo determinístico.
+  - Não houve sessão autenticada no portal publicado nem teste no celular.
+  - `audit` (PANDORA UX) falha no Actions com `Playwright does not support chromium-headless-shell on ubuntu26.04-x64`. `saas-forge-locks` reprova por advisories novas nos locks JS do forge (cross-spawn crítica; minimatch e ws altas). Os dois estão vermelhos também no main e ficaram fora do PR.
+- **Próxima ocorrência:**
+  - Dora respondeu sobre outro assunto? Rode `guide("<pergunta>")["topic"]` e acrescente a pergunta à tabela de `tests/test_dora_inteligencia.py` antes de mexer nas palavras-chave.
+  - "nota caiu" sem módulos? Confira `scores_json` das duas últimas auditorias concluídas do site.
+  - Passo de navegador falhou com `Tunnel connection failed: 403` em `cdn.jsdelivr.net`? É o proxy da sessão: confira o SRI do pacote npm e rode o teste com o arquivo local.
+- **Links:** [PR #238](https://github.com/raphaelsousapereira/pandora-cloud/pull/238), junto no main em 2026-12-03 (`56e7af8`) a pedido da dona do repositório.
+- **Retificação 2026-12-03:** depois de juntar o main `01846ed`, os jobs `test` do Actions foram cancelados pelo limite de 15 min: a suíte passou de ~2.150 testes e leva 16–18 min. Comparação local com o mesmo comando: PR 8 falhas e 2 erros, main 9 e 3, nenhuma falha exclusiva do PR. As que restam no main: `test_linha_do_tempo`, `test_painel_admin`, `test_schema_admin`, `test_youtube_studio` e `test_assistant_blog_sinais` (manifesto do PANDORA_BLOG). Próxima vez: se `test` aparecer *cancelled*, veja o horário de término antes de procurar teste travado; o limite de 15 min do `ci.yml` precisa subir.
 ## 2026-12-03 · PORTOALEGRE-2026-032 · verificar_site com 326 erros "difere do gerador" no main: rodapé mudado sem rodar gerar.py; cérebros especializados e registro de lições
 
 - Projeto, componente, ambiente, revisão e fuso horário: `porto-alegre-em-dados`, `site/rodape/rodape.html`, `site/gerar.py`, `tools/verificar_site.py`; nova pasta `editorial/cerebros/` e `tools/licoes.py`. Sessão na nuvem, main em `c58dfd8`, ramo `claude/busy-fermat-iz9p6n`; America/Sao_Paulo.
