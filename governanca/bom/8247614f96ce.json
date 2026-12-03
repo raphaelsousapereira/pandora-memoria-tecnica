@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T11:56:04+00:00",
+  "base": "13042b7a8675b9cb9db9d1c24f05b9cc6cf23155",
+  "head": "8247614f96cec193faebf6a40d489b59de00e0ee",
+  "commits": [
+    {
+      "sha": "8247614f96cec193faebf6a40d489b59de00e0ee",
+      "autor": "Claude",
+      "data": "2026-12-03T11:56:03+00:00",
+      "titulo": "MEMORIA: LENTE-2026-001, slides do Canva com texto dentro da imagem e o motor PANDORA LENTE",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfUfhHABw8yrcdPWUYR"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfUfhHABw8yrcdPWUYR"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "a0b3068bb30fe40ff97ef73bb9fef784610ced422b9568904e6d3c5a21bc29b7"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "entrada de memória técnica (registro histórico, sem código)."
+  },
+  "memoria": {
+    "commit": "13042b7a8675b9cb9db9d1c24f05b9cc6cf23155"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
