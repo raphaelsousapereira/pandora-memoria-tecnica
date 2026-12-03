@@ -6,7 +6,7 @@
 
 Índice pesquisável: AUDIO-2026-001 · Dora · microfone oculto · Render live · Whisper · feature flag · Chromium · transcrição em português. Acrescente os próximos projetos ao índice e ao final do arquivo.
 
-Índice Porto Alegre em Dados: PORTOALEGRE-2026-001 · WPVibe 526 · SSL de site novo · PORTOALEGRE-2026-002 · ITBI · m² por bairro · efeito de composição · prédios novos · PORTOALEGRE-2026-003 · Wikimedia Commons 429 · Banco de Imagens da Prefeitura · PORTOALEGRE-2026-004 · tempo de leitura inflado · gerador não determinístico · CSV CRLF · GEO-2026-001 · GEO Score editorial · falsos negativos do medidor · PORTOALEGRE-2026-005 · LicitaCon DMAE 54907 · contrato não localizado · valor de comunicado divergente · PORTOALEGRE-2026-032 · site/dist difere do gerador · rodapé sem gerar.py · link para página só do WordPress · cérebros especializados · lições com prova.
+Índice Porto Alegre em Dados: PORTOALEGRE-2026-001 · WPVibe 526 · SSL de site novo · PORTOALEGRE-2026-002 · ITBI · m² por bairro · efeito de composição · prédios novos · PORTOALEGRE-2026-003 · Wikimedia Commons 429 · Banco de Imagens da Prefeitura · PORTOALEGRE-2026-004 · tempo de leitura inflado · gerador não determinístico · CSV CRLF · GEO-2026-001 · GEO Score editorial · falsos negativos do medidor · PORTOALEGRE-2026-005 · LicitaCon DMAE 54907 · contrato não localizado · valor de comunicado divergente · PORTOALEGRE-2026-032 · site/dist difere do gerador · rodapé sem gerar.py · link para página só do WordPress · cérebros especializados · lições com prova. · PORTOALEGRE-2026-034 · INEP TLS · matrícula não é taxa de atendimento · home sem edicoes
 
 ## 2026-11-20 · AUDIO-2026-001 · O portal estava online e o microfone continuava oculto
 
@@ -1349,6 +1349,49 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - ausência no SAPL não é prova: confira no DOPA;
   - a cada nova coleta do SAPL, passe os olhos por créditos suplementares, regulamentações e requisições: rendem pauta.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/49 (matéria em rascunho, sem publicação).
+
+## 2026-12-02 · PORTOALEGRE-2026-034 · INEP recusa o TLS ("unable to get local issuer certificate") e matrícula por idade não é taxa de atendimento
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados, `coletores/inep_censo_escolar.py` e `tratamento/censo_escolar_poa.py`; sessão Claude Code na nuvem (ambiente pandora-cloud); ramo `claude/porto-alegre-school-age-3fczvo`, commit 822d9ad; horário de Brasília.
+- Pedido e critério observável de aceite: coletor do Censo Escolar para a pauta "com quantos anos é obrigado a ir à escola em Porto Alegre"; bruto no manifesto e tratado reproduzível com `tools/verificar_dados.py` em 0 erro.
+- Memória consultada antes da mudança (commit e IDs): main ffc7b20; busca por escola, educação, INEP, certificado e Planalto sem caso anterior.
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  - `download.inep.gov.br` e `www.planalto.gov.br` estavam fora da lista de hosts do ambiente (proxy 403); foram liberados;
+  - depois disso, o INEP falhou no TLS (curl 60, "unable to get local issuer certificate"): o servidor envia só o certificado da folha, sem o intermediário "RNP ICPEdu GR46 OV TLS CA 2025";
+  - o Planalto aceita o TLS, mas devolve resposta vazia (curl 52), provavelmente por recusar a origem.
+- Hipóteses em ordem e teste que diferencia cada uma: (1) proxy interceptando o TLS → `openssl s_client -showcerts` mostrou o certificado real do INEP, emitido pela RNP; (2) cadeia incompleta → o AIA da folha aponta para o intermediário na GlobalSign, e `openssl verify -untrusted intermediario.pem folha.pem` dá OK.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: o AIA por `http://` não passa pelo proxy (só HTTPS é encaminhado); baixado por `https://secure.globalsign.com/cacert/rnpicpedugr46ovtlsca2025.crt` depois de liberar o host.
+- Causa demonstrada, evidência e causas ainda incertas: a cadeia incompleta no servidor do INEP está demonstrada. O bloqueio do Planalto não tem causa demonstrada.
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - intermediário em `coletores/certificados/rnp-icpedu-gr46-ov-tls-ca-2025.pem`, SHA-256 do DER `e10747d4…ff59dd` conferido no coletor e carregado com `load_verify_locations(cadata=...)`; a verificação continua ligada;
+  - `comum.baixar`/`coletar` aceitam `contexto` e `timeout`;
+  - o intermediário vale até 19/11/2030. Se o INEP trocar de certificado, repita o caminho do AIA.
+- Verificação de implementação, build, runtime e jornada do usuário: microdados 2022–2024 baixados e no manifesto; o tratamento confere o MD5 publicado pelo INEP dentro do zip, a soma das faixas de idade igual a `QT_MAT_BAS` em cada escola e a soma das redes igual ao total; `verificar_dados` 0 erro (823 arquivos, 74 tabelas).
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão (armadilhas dos dados, para outras pautas):
+  - a faixa de idade do INEP é calculada na última quarta-feira de maio, e não em 31/03 (data de corte da matrícula);
+  - "privada" no INEP inclui creches e pré-escolas comunitárias e filantrópicas conveniadas com a Prefeitura; `IN_CONVENIADA_PP` vem vazia em todo o país em 2022 e não existe em 2023 e 2024 (arquivo "defeso"); vazio não pode virar "não conveniada";
+  - matrícula conta pelo endereço da escola: de 6 a 17 anos há mais matrículas que moradores em Porto Alegre (102 a 106 por 100), então a razão não é taxa de atendimento. Já 4 e 5 anos fica em 79 por 100 (2022), e esse é o sinal a apurar;
+  - sinopses estatísticas de 2019 e de 2023 a 2025 dão 404; microdados de 2025 ainda não publicados em 02/12/2026;
+  - base legal (LDB, CF, ECA) não conferida no texto oficial por causa do bloqueio do Planalto.
+- Recuperação, efeitos colaterais e como reconhecer regressão: se o coletor falhar com `CERTIFICATE_VERIFY_FAILED`, o INEP trocou a cadeia; se o tratamento parar em "IN_CONVENIADA_PP veio preenchida", o INEP voltou a publicar o convênio e é preciso decidir como usá-lo.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: `curl -sv <url> 2>&1 | grep -i ssl` e `openssl s_client -showcerts`; se faltar o intermediário, baixe-o pelo AIA via HTTPS e fixe por SHA-256. Nunca desligue a verificação.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/tree/claude/porto-alegre-school-age-3fczvo (commit 822d9ad, sem PR ainda); confirmação pendente do editor.
+
+### 2026-12-03 · Retificação PORTOALEGRE-2026-034 — convênio existe de 2019 a 2021; frequência do Censo 2022 por município
+
+- Retifica a entrada acima: `IN_CONVENIADA_PP` vem **preenchida** nos microdados de 2019, 2020 e 2021. Só em 2022 ela vem vazia, e em 2023 e 2024 ela não existe. O tratamento separa as conveniadas nos anos com dado e não converte vazio em "não conveniada". O arquivo de 2020 vem com a extensão `.CSV` maiúscula.
+- Fonte que resolve "quantos estão fora da escola": IBGE, Censo 2022, agregados 10056 (taxa por idade e cor ou raça), 10057/10058 (por nível) e 10324 (estuda no município de residência ou em outro), todos com nível N6. Matrícula (INEP) e frequência (IBGE) não fecham: de 6 a 14 anos há mais matrículas que moradores, inclusive na soma da RMPA, enquanto o IBGE mostra 96,7% de frequência em Porto Alegre.
+- Armadilhas da API do IBGE: a 10058 com todas as cores ou raças devolve HTTP 500 (baixar com cor ou raça = total); na 10324, o total passa um pouco da soma das partes (local não declarado, que não é publicado), e em 232 células a soma passa o total em 1 pessoa (arredondamento da amostra). O tratamento tolera diferença de até 2. Nível de instrução no Censo 2022 só a partir de 18 anos (10061): não separa quem concluiu o médio aos 17.
+- `verificar_site` no main (c58dfd8) já tem 327 erros "link quebrado /praticas-editoriais/". Não é regressão de ramo de dados; não regenerar `site/dist` em PR de dados para fugir dele.
+- Evidência: porto-alegre-em-dados, ramo `claude/porto-alegre-school-age-3fczvo`, commit f39a78f; `verificar_dados` 0 erro (832 arquivos, 80 tabelas).
+### 2026-12-03 · Retificação PORTOALEGRE-2026-034 — publicação da matéria 138: home atualizada à mão, ID renumerado
+
+- ID: esta entrada nasceu como PORTOALEGRE-2026-032 no ramo `claude/porto-alegre-school-age-3fczvo`; outras sessões publicaram 032 e depois 033 no main antes do merge. Renumerada para 034. Antes de criar um ID, `git fetch origin main` e procure o maior número no main, não só no ramo.
+- Publicação: post 3498 criado como rascunho (categoria 23, mídia 2865 reaproveitada), Ponte com `"slugs":["<slug>"]` (sem `slugs` ela reaplicaria todas as matérias e páginas do pacote), depois `wp post update 3498 --post_status=publish`. A Ponte aceita o SHA de um ramo do repositório publicado: raw.githubusercontent.com resolve qualquer commit enviado.
+- Home: `home_wordpress.py edicoes` recusou com "a home publicada mudou desde o último baixar" mesmo logo depois de `baixar` + commit. Causa: a home publicada tem trechos com CRLF (edição feita no WordPress) e o Git grava LF; a comparação é byte a byte. Teste: `difflib.SequenceMatcher` entre `git show HEAD:wordpress/home-mapa-wp.html` e `trecho_mapa(home_publicada())` mostrou só inserções de `\r`.
+- Com `--forcar`, o `edicoes` gerou 82 trechos: trocaria `sem-miniatura` por `<img src="">`, apagaria os links "Ver todas as matérias desta editoria" e reescreveria o texto de abertura. O gerador do ramo não conhece edições feitas direto no WordPress. Não enviado. Feito: um único `content/edit` (cartão novo antes do primeiro da Educação e contagem 4 → 5), com `content/search` antes para colar o trecho exato. Depois, `baixar` + `catalogo` e commit.
+- Regra: não envie `edicoes` com mais trechos do que a mudança pede; leia a lista. Se a home só ganha um cartão, edite o cartão.
+- Evidência: porto-alegre-em-dados `be12713` (ramo `claude/porto-alegre-school-age-3fczvo`); porto-alegre-em-dados-publicado `3bdb1e3`; https://portoalegreemdados.com.br/educacao/criancas-de-4-e-5-anos-fora-da-escola-em-porto-alegre/ responde 200 e a home lista o link. Publicação aprovada pelo editor ("Publique") em 03/12/2026.
 
 ## 2026-12-02 · POLITICAS-2026-001 · Motores do PANDORA não coletam na nuvem do Claude ("DNS não resolvido"); política interna de uso de IA nasce como produto avulso
 
