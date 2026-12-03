@@ -1,0 +1,135 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T03:42:02+00:00",
+  "base": "efffea780130f0e81e5b79da4f5a83f490d224d2",
+  "head": "77ea0cadd0c54940a822ca2c58ece0b13614c244",
+  "commits": [
+    {
+      "sha": "77ea0cadd0c54940a822ca2c58ece0b13614c244",
+      "autor": "raphaelsousapereira",
+      "data": "2026-12-03T03:41:28Z",
+      "titulo": "Merge remote-tracking branch 'origin/main' into claude/dora-assistant-intelligence-v1v60t",
+      "agentes_ia": [
+        "Copilot"
+      ],
+      "sessoes": []
+    },
+    {
+      "sha": "eac8733dba7b458c0fc6de723ecc191173876cba",
+      "autor": "Claude",
+      "data": "2026-12-03T03:25:45Z",
+      "titulo": "Governança: registro de DORA-2026-001 após juntar o main",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfSQDK5WEUzdB19Dz4U"
+      ]
+    },
+    {
+      "sha": "6e54e1da9adcb859c0da1e623d788859d00aa960",
+      "autor": "Claude",
+      "data": "2026-12-03T03:25:41Z",
+      "titulo": "Merge remote-tracking branch 'origin/main' into claude/dora-assistant-intelligence-v1v60t",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": []
+    },
+    {
+      "sha": "523553a29774e2111bcef148df48e5f3ca05ba44",
+      "autor": "Claude",
+      "data": "2026-12-01T21:44:20Z",
+      "titulo": "Governança: BOM e registro da entrada DORA-2026-001",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfSQDK5WEUzdB19Dz4U"
+      ]
+    },
+    {
+      "sha": "f4f8164adf81aac10801bf0d8d9a4e14e766806d",
+      "autor": "Claude",
+      "data": "2026-12-01T21:44:14Z",
+      "titulo": "DORA-2026-001: roteamento, continuação e variação da nota da Dora",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfSQDK5WEUzdB19Dz4U"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude",
+      "Copilot"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfSQDK5WEUzdB19Dz4U"
+    ],
+    "commits_com_ia": 5,
+    "commits": 5
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "f895d4bf463ccd5d6727b25d5ebbaff1637f253c990b01c1adf4320cf7d81655"
+    }
+  ],
+  "especificacao": {
+    "itens": [
+      "SPEC-DORA-1@pandora-cloud",
+      "SPEC-DORA-2@pandora-cloud",
+      "SPEC-DORA-3@pandora-cloud",
+      "SPEC-DORA-4@pandora-cloud",
+      "SPEC-DORA-5@pandora-cloud"
+    ],
+    "sem_spec": null
+  },
+  "memoria": {
+    "commit": "efffea780130f0e81e5b79da4f5a83f490d224d2"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}

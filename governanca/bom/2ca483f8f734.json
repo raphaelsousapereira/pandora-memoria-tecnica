@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-02T18:15:45+00:00",
+  "base": "ffc7b20d7fce673988aa1a59afae5db8305324c8",
+  "head": "2ca483f8f7340e02d5422fa0d40780f54458c472",
+  "commits": [
+    {
+      "sha": "2ca483f8f7340e02d5422fa0d40780f54458c472",
+      "autor": "Claude",
+      "data": "2026-12-02T18:15:36+00:00",
+      "titulo": "POLITICAS-2026-001: coleta na nuvem (PANDORA_COLETA_PROXY) e política interna de uso de IA",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfUHPLy876JvGQL3GeJ"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfUHPLy876JvGQL3GeJ"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "c46649291d2ba82fb863cc8f955260e4db32e717a4989313ff6729908121986c"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "entrada de memória técnica, sem código."
+  },
+  "memoria": {
+    "commit": "ffc7b20"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}

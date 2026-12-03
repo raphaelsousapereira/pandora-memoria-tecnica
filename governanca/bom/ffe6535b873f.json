@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T03:23:29+00:00",
+  "base": "155d09fc7b5730978f7b788bfb5a307aa89ab52d",
+  "head": "ffe6535b873f0012217062b948fa438bd344e752",
+  "commits": [
+    {
+      "sha": "ffe6535b873f0012217062b948fa438bd344e752",
+      "autor": "Claude",
+      "data": "2026-12-03T03:23:29+00:00",
+      "titulo": "Memória: PORTOALEGRE-2026-032 (dist sem regenerar; cérebros e lições)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfS5r18ewzDUycrTxEj"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfS5r18ewzDUycrTxEj"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "621f8b902151b899811c9a29e992b66d2336e76eaf6a73202e13d450a2f747bf"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica, sem código."
+  },
+  "memoria": {
+    "commit": "155d09fc7b5730978f7b788bfb5a307aa89ab52d"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}

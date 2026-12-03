@@ -2,9 +2,11 @@
 
 Índice adicional: ENCONTROS-2026-001 · reuniões · gravação longa · reenvio · decisões · fatos editoriais.
 
+Índice Dora: DORA-2026-001 · roteamento por tema · plural e feminino · continuação "e agora?" · variação da nota por módulo · scores_json · cdn.jsdelivr.net bloqueado no proxy.
+
 Índice pesquisável: AUDIO-2026-001 · Dora · microfone oculto · Render live · Whisper · feature flag · Chromium · transcrição em português. Acrescente os próximos projetos ao índice e ao final do arquivo.
 
-Índice Porto Alegre em Dados: PORTOALEGRE-2026-001 · WPVibe 526 · SSL de site novo · PORTOALEGRE-2026-002 · ITBI · m² por bairro · efeito de composição · prédios novos · PORTOALEGRE-2026-003 · Wikimedia Commons 429 · Banco de Imagens da Prefeitura · PORTOALEGRE-2026-004 · tempo de leitura inflado · gerador não determinístico · CSV CRLF · GEO-2026-001 · GEO Score editorial · falsos negativos do medidor · PORTOALEGRE-2026-005 · LicitaCon DMAE 54907 · contrato não localizado · valor de comunicado divergente.
+Índice Porto Alegre em Dados: PORTOALEGRE-2026-001 · WPVibe 526 · SSL de site novo · PORTOALEGRE-2026-002 · ITBI · m² por bairro · efeito de composição · prédios novos · PORTOALEGRE-2026-003 · Wikimedia Commons 429 · Banco de Imagens da Prefeitura · PORTOALEGRE-2026-004 · tempo de leitura inflado · gerador não determinístico · CSV CRLF · GEO-2026-001 · GEO Score editorial · falsos negativos do medidor · PORTOALEGRE-2026-005 · LicitaCon DMAE 54907 · contrato não localizado · valor de comunicado divergente · PORTOALEGRE-2026-032 · site/dist difere do gerador · rodapé sem gerar.py · link para página só do WordPress · cérebros especializados · lições com prova. · PORTOALEGRE-2026-033 · INEP TLS · matrícula não é taxa de atendimento · home sem edicoes
 
 ## 2026-11-20 · AUDIO-2026-001 · O portal estava online e o microfone continuava oculto
 
@@ -1348,7 +1350,7 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - a cada nova coleta do SAPL, passe os olhos por créditos suplementares, regulamentações e requisições: rendem pauta.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/49 (matéria em rascunho, sem publicação).
 
-## 2026-12-02 · PORTOALEGRE-2026-032 · INEP recusa o TLS ("unable to get local issuer certificate") e matrícula por idade não é taxa de atendimento
+## 2026-12-02 · PORTOALEGRE-2026-033 · INEP recusa o TLS ("unable to get local issuer certificate") e matrícula por idade não é taxa de atendimento
 
 - Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados, `coletores/inep_censo_escolar.py` e `tratamento/censo_escolar_poa.py`; sessão Claude Code na nuvem (ambiente pandora-cloud); ramo `claude/porto-alegre-school-age-3fczvo`, commit 822d9ad; horário de Brasília.
 - Pedido e critério observável de aceite: coletor do Censo Escolar para a pauta "com quantos anos é obrigado a ir à escola em Porto Alegre"; bruto no manifesto e tratado reproduzível com `tools/verificar_dados.py` em 0 erro.
@@ -1375,10 +1377,109 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: `curl -sv <url> 2>&1 | grep -i ssl` e `openssl s_client -showcerts`; se faltar o intermediário, baixe-o pelo AIA via HTTPS e fixe por SHA-256. Nunca desligue a verificação.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/tree/claude/porto-alegre-school-age-3fczvo (commit 822d9ad, sem PR ainda); confirmação pendente do editor.
 
-### 2026-12-03 · Retificação PORTOALEGRE-2026-032 — convênio existe de 2019 a 2021; frequência do Censo 2022 por município
+### 2026-12-03 · Retificação PORTOALEGRE-2026-033 — convênio existe de 2019 a 2021; frequência do Censo 2022 por município
 
 - Retifica a entrada acima: `IN_CONVENIADA_PP` vem **preenchida** nos microdados de 2019, 2020 e 2021. Só em 2022 ela vem vazia, e em 2023 e 2024 ela não existe. O tratamento separa as conveniadas nos anos com dado e não converte vazio em "não conveniada". O arquivo de 2020 vem com a extensão `.CSV` maiúscula.
 - Fonte que resolve "quantos estão fora da escola": IBGE, Censo 2022, agregados 10056 (taxa por idade e cor ou raça), 10057/10058 (por nível) e 10324 (estuda no município de residência ou em outro), todos com nível N6. Matrícula (INEP) e frequência (IBGE) não fecham: de 6 a 14 anos há mais matrículas que moradores, inclusive na soma da RMPA, enquanto o IBGE mostra 96,7% de frequência em Porto Alegre.
 - Armadilhas da API do IBGE: a 10058 com todas as cores ou raças devolve HTTP 500 (baixar com cor ou raça = total); na 10324, o total passa um pouco da soma das partes (local não declarado, que não é publicado), e em 232 células a soma passa o total em 1 pessoa (arredondamento da amostra). O tratamento tolera diferença de até 2. Nível de instrução no Censo 2022 só a partir de 18 anos (10061): não separa quem concluiu o médio aos 17.
 - `verificar_site` no main (c58dfd8) já tem 327 erros "link quebrado /praticas-editoriais/". Não é regressão de ramo de dados; não regenerar `site/dist` em PR de dados para fugir dele.
 - Evidência: porto-alegre-em-dados, ramo `claude/porto-alegre-school-age-3fczvo`, commit f39a78f; `verificar_dados` 0 erro (832 arquivos, 80 tabelas).
+### 2026-12-03 · Retificação PORTOALEGRE-2026-033 — publicação da matéria 138: home atualizada à mão, ID renumerado
+
+- ID: esta entrada nasceu como PORTOALEGRE-2026-032 no ramo `claude/porto-alegre-school-age-3fczvo`; outra sessão publicou outro 032 no main antes do merge. Renumerada para 033. Antes de criar um ID, `git fetch origin main` e procure o maior número no main, não só no ramo.
+- Publicação: post 3498 criado como rascunho (categoria 23, mídia 2865 reaproveitada), Ponte com `"slugs":["<slug>"]` (sem `slugs` ela reaplicaria todas as matérias e páginas do pacote), depois `wp post update 3498 --post_status=publish`. A Ponte aceita o SHA de um ramo do repositório publicado: raw.githubusercontent.com resolve qualquer commit enviado.
+- Home: `home_wordpress.py edicoes` recusou com "a home publicada mudou desde o último baixar" mesmo logo depois de `baixar` + commit. Causa: a home publicada tem trechos com CRLF (edição feita no WordPress) e o Git grava LF; a comparação é byte a byte. Teste: `difflib.SequenceMatcher` entre `git show HEAD:wordpress/home-mapa-wp.html` e `trecho_mapa(home_publicada())` mostrou só inserções de `\r`.
+- Com `--forcar`, o `edicoes` gerou 82 trechos: trocaria `sem-miniatura` por `<img src="">`, apagaria os links "Ver todas as matérias desta editoria" e reescreveria o texto de abertura. O gerador do ramo não conhece edições feitas direto no WordPress. Não enviado. Feito: um único `content/edit` (cartão novo antes do primeiro da Educação e contagem 4 → 5), com `content/search` antes para colar o trecho exato. Depois, `baixar` + `catalogo` e commit.
+- Regra: não envie `edicoes` com mais trechos do que a mudança pede; leia a lista. Se a home só ganha um cartão, edite o cartão.
+- Evidência: porto-alegre-em-dados `be12713` (ramo `claude/porto-alegre-school-age-3fczvo`); porto-alegre-em-dados-publicado `3bdb1e3`; https://portoalegreemdados.com.br/educacao/criancas-de-4-e-5-anos-fora-da-escola-em-porto-alegre/ responde 200 e a home lista o link. Publicação aprovada pelo editor ("Publique") em 03/12/2026.
+
+## 2026-12-02 · POLITICAS-2026-001 · Motores do PANDORA não coletam na nuvem do Claude ("DNS não resolvido"); política interna de uso de IA nasce como produto avulso
+
+- Projeto, componente, ambiente, revisão e fuso horário: pandora-cloud, `engine/pandora_web.py`, `engine/PANDORA_POLITICAS.py` 1.1.0 e motor novo `engine/PANDORA_POLITICA_IA.py` 1.0.0; sessão Claude Code na nuvem (ambiente `pandora-cloud`, rede limitada); main 06febf1; horário de Brasília.
+- Pedido e critério observável de aceite: auditar o site de um lead com os motores do PANDORA; depois, ter o produto "Política de uso de IA e LGPD" (avulso, sem advogado, treinamento na v1, setores advocacia, saúde e contabilidade). Aceite: SPEC-POLIA-1 a 10 em `pandora-cloud/specs/2026-12-politica-uso-ia.md`.
+- Memória consultada antes da mudança (commit e IDs): MEMORIA.md@ffc7b20; nenhuma entrada sobre `PANDORA_COLETA_PROXY`, PANDORA POLÍTICAS ou política interna de IA.
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  - `python engine/PANDORA_GEO_SCORE.py --url https://<site>/` caiu com `pandora_web.FetchError: DNS não resolvido: <host>`, mesmo com o host liberado na rede do ambiente e `curl` respondendo 200.
+  - Antes de liberar o host, o `curl` recebia `403 Forbidden (agent proxy: no rule or network setting allows this host)`.
+- Hipóteses em ordem e teste que diferencia cada uma:
+  1. host fora da lista da rede: `curl -sI` dá 403 do proxy (era, no começo);
+  2. o motor resolve o nome sozinho e não passa pelo proxy: `curl` 200 e motor "DNS não resolvido" ao mesmo tempo (era, depois de liberar o host).
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:
+  - liberar o host em `update_environment` (`<dominio>` e `www.<dominio>`): `curl` passou, motor não;
+  - ler `pandora_web._proxy()`: o coletor só usa proxy se `PANDORA_COLETA_PROXY=http://host:porta` estiver definido.
+- Causa demonstrada, evidência e causas ainda incertas: a sessão na nuvem não tem DNS direto; toda saída passa pelo proxy em `HTTPS_PROXY`. Sem `PANDORA_COLETA_PROXY`, o `pandora_web` resolve o nome localmente e falha. Com `PANDORA_COLETA_PROXY=$HTTPS_PROXY`, GEO Score, Porteiro e Schema Audit rodaram (4 de 4 páginas).
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - na sessão: `export PANDORA_COLETA_PROXY=$HTTPS_PROXY` antes de rodar qualquer motor que colete;
+  - o host do site também precisa estar na rede do ambiente.
+  - Atenção: `PANDORA_SCHEMA_AUDIT.py` grava com `--out` (não aceita `--json`); `PANDORA_PORTEIRO.py` recebe a URL como argumento posicional.
+- Achados do produto novo (política interna de uso de IA):
+  - o `uso_ia` do PANDORA POLÍTICAS só audita a página pública; não escrevia política nem tratava do uso interno;
+  - a base citava "PL 2.338/2023 em tramitação" e só as diretrizes do Google. Em 02/12/2026 o PL segue na Câmara ("Aguardando Parecer"), não é lei. Base nova: LGPD, Res. CD/ANPD 30/2025, CFM 2.454/2026, OAB Rec. 001/2024;
+  - saúde que declara IA no atendimento passa a ter `uso_ia` obrigatória (CFM 2.454/2026: paciente informado);
+  - erro evitado: as "ações educativas" estão no caput do art. 50 da LGPD; o § 2º, I, g trata de plano de resposta a incidentes;
+  - erro evitado: a política pública prometia "identificamos imagens" e "atendimento automático" mesmo sem essas atividades declaradas. A promessa pública só entra quando a interna tem a regra (teste `Publica.test_so_promete_o_que_a_interna_define`);
+  - não confirmados (não usar sem conferir na fonte oficial): guia final da ANPD sobre IA em 2026; prazo de 180 dias da CFM 2.454/2026.
+- Verificação de implementação, build, runtime e jornada do usuário: `tests/test_politica_ia.py` (23 testes, 38 subtestes) e `tests/test_cloud_engine_smoke.py` aprovados; portão da governança APROVADO; CI local completo no PR do pandora-cloud. Sem tela no portal nesta versão (só linha de comando).
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: respostas sintéticas nos testes; nenhuma empresa real usou o produto ainda. Não é parecer jurídico.
+- Recuperação, efeitos colaterais e como reconhecer regressão: `analisar` do PANDORA POLÍTICAS agora passa os setores para `conferir` e `sintese`; quem chama `conferir(pid, texto)` sem setores mantém o comportamento antigo. Regressão: `uso_ia` de saúde volta a "esperada" mesmo com "triagem com inteligência artificial" na home.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - motor do PANDORA com "DNS não resolvido" na nuvem: `echo $HTTPS_PROXY`, `curl -sI https://<host>/`; 403 do proxy → liberar host; 200 → `PANDORA_COLETA_PROXY=$HTTPS_PROXY`;
+  - mudou lei ou norma de conselho: subir `CATALOGO_VERSAO` e `CONFERIDO_EM` no `PANDORA_POLITICA_IA.py` e gerar de novo.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: pandora-cloud, ramo `claude/determined-meitner-pbxhvo`, commit c77f84a (PR a abrir com aprovação do operador); sem deploy.
+
+## 2026-12-01 · DORA-2026-001 · Dora errava o tema da pergunta, ignorava "e agora?" e não explicava a queda da nota
+
+- **Projeto, componente, ambiente, revisão e fuso horário:** `pandora-cloud`, `pandora_cloud/assistant_guidance.py`, `assistant_context.py` e `dora_learning.py`; sessão Claude Code na nuvem; trabalho em 2026-11-19, merge com o main `06febf1` em 2026-12-01; PR #238; horários em UTC.
+- **Pedido e critério observável de aceite:** deixar a Dora mais inteligente sem IA paga, em cinco itens (`specs/2026-11-dora-inteligencia.md`, SPEC-DORA-1…5): testes da Dora rodando, tema certo para plural/feminino, continuação da conversa, temas das ferramentas existentes e explicação da variação da nota.
+- **Memória consultada antes da mudança (commit e IDs):** consulta feita só no fechamento, `MEMORIA.md@2dfdf70`, porque o acesso ao repositório da memória foi liberado em 2026-12-01. IDs: DIAGNOSTICO-2026-001, GOVERNANCA-2026-001, AUDIO-2026-001. Primeiro teste: tabela de perguntas → tema esperado em `tests/test_dora_inteligencia.py`.
+- **Sintoma, ponto de reprodução, comportamento esperado e observado:** 31 perguntas comuns passadas a `guide()`:
+  - "Minha marca é citada pela IA?" ia para **ficha**;
+  - "Quanto custa o plano?" ia para **relatórios**;
+  - "Qual a diferença entre SEO e GEO?" ia para **google**;
+  - "Meu site é lento?" e "O GPTBot consegue acessar meu site?" iam para **site**;
+  - "E agora?" e "Pode detalhar?" davam a resposta genérica.
+  - "Por que minha nota caiu?" só repetia a nota mais recente.
+- **Causa demonstrada:**
+  1. O roteador escolhia o tema pela palavra-chave mais longa achada como trecho do texto. "citada" não casava com "citado" nem "citações" com "citacao", e "marca" (5 letras) vencia "ia" (2).
+  2. O histórico (4 mensagens) chegava ao servidor, mas só o modo IA do administrador o usava.
+  3. O contexto lia só a última auditoria. A nota por módulo existe em `report_jobs.scores_json`, mas a Dora não lia.
+  4. 13 testes da Dora quebrados no main desde o #236: o dublê de `_tx` devolvia `object()` sem `execute` (`dora_learning.initialize`), e os testes de anexos usavam IDs que não passam no padrão hexadecimal.
+- **Correção exata:**
+  - Palavras sem acento, no singular e no masculino (`_stem`), expressões valendo pelo número de palavras, `*` para prefixo, cumprimentos valendo 0,1.
+  - Continuação herda o tema da última pergunta do histórico com tema reconhecido e responde com `MORE[tema]`. O texto do histórico só escolhe o tema; nunca entra na resposta.
+  - `assistant_context.audit_history` lê as duas últimas auditorias concluídas. `score_change_answer` lista os módulos que mais caíram e subiram, avisa quando os módulos medidos diferem e esconde do cliente os motores `ADMIN_ONLY`.
+  - Temas novos: porteiro, velocidade (último PageSpeed), paa, schema, entidade, sentimento, temas, youtube, plugins, conceito (GEO) e planos, sem preços. Links de páginas só do administrador ficam em `ADMIN_TOPIC_LINKS`.
+- **Achados fora da Dora, corrigidos no mesmo PR:**
+  - `page_question` tratava "Minhas páginas têm o que faz a IA citar?" como busca de slug, porque "citar" faltava em `_OTHER_TOPICS`. Quebrava `test_citabilidade` no main.
+  - `temas_studio` ordenava as perguntas de cada tema pelo id aleatório: `test_temas.test_guardar_ideias_cria_tema` falhava em 6 de 20 rodadas no main. Ao juntar, o main já tinha a mesma correção, e ficou a versão dele.
+  - Cópia `packages/pandora_grafismo/.../web.py` fora de sincronia com a fonte (sem `allow_url`): o passo `sync.py --check` derrubava o job `test` do Actions antes dos testes unitários, também no main `06febf1`.
+- **Verificação:**
+  - `unittest discover`: 2012 testes, só o `test_pandora_ux_visual` (exige Playwright) com erro.
+  - CI local em `c8e41b2`: 11 aprovados, 1 falha. Foi o `workspace-browser` no passo de login, porque o proxy desta sessão bloqueia `cdn.jsdelivr.net`. Os mesmos testes passaram com o SDK do Supabase baixado do npm, de SRI idêntico.
+  - No GitHub Actions do PR, todos os jobs de navegador passaram, inclusive `workspace-browser`.
+- **Cobertura real e limites:**
+  - Nenhuma chamada a IA; tudo determinístico.
+  - Não houve sessão autenticada no portal publicado nem teste no celular.
+  - `audit` (PANDORA UX) falha no Actions com `Playwright does not support chromium-headless-shell on ubuntu26.04-x64`. `saas-forge-locks` reprova por advisories novas nos locks JS do forge (cross-spawn crítica; minimatch e ws altas). Os dois estão vermelhos também no main e ficaram fora do PR.
+- **Próxima ocorrência:**
+  - Dora respondeu sobre outro assunto? Rode `guide("<pergunta>")["topic"]` e acrescente a pergunta à tabela de `tests/test_dora_inteligencia.py` antes de mexer nas palavras-chave.
+  - "nota caiu" sem módulos? Confira `scores_json` das duas últimas auditorias concluídas do site.
+  - Passo de navegador falhou com `Tunnel connection failed: 403` em `cdn.jsdelivr.net`? É o proxy da sessão: confira o SRI do pacote npm e rode o teste com o arquivo local.
+- **Links:** [PR #238](https://github.com/raphaelsousapereira/pandora-cloud/pull/238), junto no main em 2026-12-03 (`56e7af8`) a pedido da dona do repositório.
+- **Retificação 2026-12-03:** depois de juntar o main `01846ed`, os jobs `test` do Actions foram cancelados pelo limite de 15 min: a suíte passou de ~2.150 testes e leva 16–18 min. Comparação local com o mesmo comando: PR 8 falhas e 2 erros, main 9 e 3, nenhuma falha exclusiva do PR. As que restam no main: `test_linha_do_tempo`, `test_painel_admin`, `test_schema_admin`, `test_youtube_studio` e `test_assistant_blog_sinais` (manifesto do PANDORA_BLOG). Próxima vez: se `test` aparecer *cancelled*, veja o horário de término antes de procurar teste travado; o limite de 15 min do `ci.yml` precisa subir.
+## 2026-12-03 · PORTOALEGRE-2026-032 · verificar_site com 326 erros "difere do gerador" no main: rodapé mudado sem rodar gerar.py; cérebros especializados e registro de lições
+
+- Projeto, componente, ambiente, revisão e fuso horário: `porto-alegre-em-dados`, `site/rodape/rodape.html`, `site/gerar.py`, `tools/verificar_site.py`; nova pasta `editorial/cerebros/` e `tools/licoes.py`. Sessão na nuvem, main em `c58dfd8`, ramo `claude/busy-fermat-iz9p6n`; America/Sao_Paulo.
+- Pedido e critério observável de aceite: o editor pediu "cérebros especializados" por nicho (gestão pública, desenvolvimento urbano) que acumulem lições para, em um mês, servirem de base a um livro de boas práticas de gestão pública. Aceite: lições com prova e limite verificáveis por ferramenta, dossiê por capítulo, CI do repositório verde.
+- Memória consultada antes da mudança (commit e IDs): MEMORIA.md@155d09f; PORTOALEGRE-2026-004 (gerador determinístico) e as entradas que citam `paginas-so-wordpress.txt` e `verificar_site`.
+- Sintoma, ponto de reprodução, comportamento esperado e observado: no main, `python3 tools/verificar_site.py` deu "328 páginas conferidas, 326 erro(s)", todos "difere do gerador". Esperado: 0 erro. Efeito colateral: o verificador regenera e deixa `site/dist/404.html` modificado no checkout (não é conferido por igualdade).
+- Hipóteses em ordem e teste que diferencia cada uma: (1) mudança das minhas (cérebros): `git stash -u` e rodar de novo deu os mesmos 326, descartada; (2) fonte do site mudada sem regenerar o dist: o diff do 404.html regenerado mostrou só a linha nova "Práticas editoriais" do rodapé, e `git log -1 --stat c58dfd8` mostra `site/rodape/rodape.html` alterado sem `site/dist/`.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: `python3 site/gerar.py` mudou 327 páginas com a mesma linha `+<li><a href="/praticas-editoriais/">`; o verificador passou a acusar "link quebrado /praticas-editoriais/" porque a página existe só no WordPress (publicada, confirmada pela REST); incluir a URL em `wordpress/paginas-so-wordpress.txt` levou a 0 erro.
+- Causa demonstrada, evidência e causas ainda incertas: commit `c58dfd8` editou a fonte do rodapé sem rodar `site/gerar.py` e sem registrar a página só do WordPress. Demonstrado pelo diff de uma linha idêntica em todas as páginas.
+- Correção exata, arquivos, configurações e condições de aplicação: `python3 site/gerar.py`; acrescentar `https://portoalegreemdados.com.br/praticas-editoriais/` em `wordpress/paginas-so-wordpress.txt`. Commit `0e73c3b` no ramo `claude/busy-fermat-iz9p6n` (PR #53).
+- Recurso novo (cérebros): `editorial/cerebros/` com `<nicho>.md` (como pensar e leitura obrigatória que aponta para os cadernos existentes, sem copiá-los), `prova-<nicho>.csv` (perguntas com resposta e fonte) e `licoes.csv` (15 lições, `status=proposta`, cada uma com evidência em caminho do repositório e coluna obrigatória `onde_nao_vale`). `tools/licoes.py verificar` recusa evidência inexistente, link no lugar de caminho, id fora do prefixo do nicho e limite vazio; `tools/licoes.py dossie` agrupa por capítulo. Commit `f075aa7`.
+- Verificação de implementação, build, runtime e jornada do usuário: `python3 -m unittest discover -s tools/tests` 30 testes OK (9 novos em `test_licoes.py`, incluindo o registro real); `verificar_dados.py` 819 arquivos, 72 tabelas, 0 erro; `verificar_site.py` 328 páginas, 0 erro; testes do motor OK; `licoes.py verificar` 15 lições, 0 erro.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: as lições são extraídas de dossiês e matérias já apurados; nenhuma foi aprovada pelo editor. A prova do especialista é conferida por leitura, não automatizada contra um agente.
+- Recuperação, efeitos colaterais e como reconhecer regressão: depois de rodar `verificar_site.py`, conferir `git status` e descartar `site/dist/404.html` se ele aparecer sem mudança de fonte. Regressão: centenas de "difere do gerador" com o mesmo diff de uma linha.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: muitos "difere do gerador" de uma vez → `git log -3 --stat -- site/rodape site/cabecalho site/gerar.py` e `git diff` de uma página após `site/gerar.py`; se o diff é igual em todas, é fonte sem regenerar. Link quebrado para página nova do WordPress → `paginas-so-wordpress.txt`.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: [PR #53](https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/53), commits `0e73c3b` e `f075aa7`; sem deploy; merge do editor pendente.
