@@ -1,0 +1,84 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T12:23:19+00:00",
+  "base": "13042b7a8675b9cb9db9d1c24f05b9cc6cf23155",
+  "head": "d3e98068daaa2bdfa55b7bf3553b9880313f1138",
+  "commits": [
+    {
+      "sha": "d3e98068daaa2bdfa55b7bf3553b9880313f1138",
+      "autor": "Claude",
+      "data": "2026-12-03T12:19:03+00:00",
+      "titulo": "PORTOALEGRE-2026-033: agentes perguntar e Alma testados só com dados sintéticos",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfSdX12HeU84sp5DJZb"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfSdX12HeU84sp5DJZb"
+    ],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "966988d599872ea8c66b9d1cce5b31ffbaa1a09940d69dd130040a0a3862fa60"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "só acrescenta uma entrada de memória seguindo MODELO.md, sem código"
+  },
+  "memoria": {
+    "commit": "13042b7"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
