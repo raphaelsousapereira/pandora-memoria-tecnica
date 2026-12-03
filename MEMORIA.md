@@ -1269,6 +1269,121 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - confira o total do município com um segundo arquivo.
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: matéria 135 em revisão, sem publicação; confirmação do editor pendente.
 
+## 2026-12-01 · PORTOALEGRE-2026-030 · Nome de bairro com caractere de controle ("Mont\x92Serrat"): arquivo do IBGE em cp1252 lido como latin-1; Alma v4.6
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados:
+  - `tratamento/pavimentacao_poa.py`;
+  - `tools/verificar_dados.py`, `tools/conferir_contas.py`;
+  - `editorial/alma-pandora.md` v4.6.
+
+  Ramo claude/gallant-bohr-76ib6p, criado a partir de claude/eager-mayer-shmsa6 (v4.5); horário de Brasília.
+- Pedido e critério observável de aceite: Alma v4.6 a partir do guia *Fluxo de trabalho com dados* (Escola de Dados, 2020):
+  - biografia do dado nas fichas de fonte;
+  - completude por bairro;
+  - contas que enganam;
+  - gráficos e "Como fizemos";
+  - checagens automáticas que rodam no `verificar_dados.py` e nos testes.
+- Memória consultada antes da mudança (commit e IDs): main 2dfdf70; PORTOALEGRE-2026-002 (composição), 024 (definição de unidade), 029 (metadados do SIDRA).
+- Sintoma, ponto de reprodução, comportamento esperado e observado: na primeira execução da checagem nova de caracteres de controle em `dados/tratado/`, o código 4314902044 apareceu como `Mont\x92Serrat` em `poa-pavimentacao-bairros.csv`, na ficha `pavimentacao-bairros-poa` e na tabela da matéria 135 (já publicada, post 3270). O esperado era "Mont'Serrat".
+- Hipóteses em ordem e teste que diferencia cada uma: (1) erro na fonte; (2) codificação errada na leitura. Teste: 0x92 é o apóstrofo tipográfico (’) no cp1252 e um caractere de controle C1 no latin-1. Ler o arquivo em cp1252 dá o nome certo, o que confirma a hipótese 2.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: troca de `encoding="latin-1"` por `"cp1252"` e de ’ por ' no nome; tratamento e ficha recalculados, com os números iguais.
+- Causa demonstrada, evidência e causas ainda incertas: os CSVs por bairro do FTP do IBGE (entorno 2022) vêm em cp1252. O latin-1 não falha: ele aceita todo byte, por isso o erro passa em silêncio.
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - `tratamento/pavimentacao_poa.py` passa a ler em cp1252;
+  - o HTML da matéria 135 foi corrigido no repositório;
+  - `verificar_dados.py` agora reprova:
+    - tabela tratada com caractere de controle;
+    - tabela com a coluna `bairro` fora de `dados/tratado/cobertura-bairros.json`, ou "completa" sem os 94 bairros (a comparação ignora acento, hífen e apóstrofo);
+    - ficha de fonte sem os cinco campos de biografia.
+- Verificação de implementação, build, runtime e jornada do usuário: `verificar_dados.py` 0 erro; 21 testes de `tools/tests`; motor e `verificar_site` no PR.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: o post 3270 no WordPress continua com o caractere errado até o editor republicar a matéria. Nenhuma outra tabela tratada tinha caractere de controle. O ITBI usa "Menino Deus" e "Montserrat" (grafia do cadastro fiscal), aceitos pela comparação normalizada.
+- Recuperação, efeitos colaterais e como reconhecer regressão: caixa ou losango no lugar de apóstrofo ou de aspas em nome de bairro; `verificar_dados.py` aponta o arquivo e a linha.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - arquivo brasileiro de órgão público com acento estranho: tente cp1252 antes de latin-1;
+  - procure o padrão `[\x80-\x9f]` no resultado.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/47; republicação da matéria 135 pendente do editor.
+
+## 2026-12-02 · PORTOALEGRE-2026-031 · SAPL como fonte de pauta: comunicado diz que o Plano Diretor vale "após a regulamentação", a lei diz 180 dias; 475 atos e nenhum regulamento
+
+- Projeto, componente, ambiente, revisão e fuso horário: Porto Alegre em Dados:
+  - `coletores/sapl_normas.py`;
+  - `tratamento/pdus_regulamentacao_poa.py`;
+  - `dados/fontes/pdus-luos-regulamentos.csv`;
+  - pauta 136 e `editorial/pesquisa-sapl-atos-2026-07-a-11.md`.
+
+  Ramo claude/gallant-bohr-76ib6p; horário de Brasília.
+- Pedido e critério observável de aceite: matéria a partir do comunicado da Smamus de 09/09/2026 ("regras do novo Plano Diretor passam a valer a partir de 2027"), com coleta registrada e aprendizado sobre os dados vistos.
+- Memória consultada antes da mudança (commit e IDs): main 7d8217d; PORTOALEGRE-2026-011 (API do SAPL), 005 (pôlderes).
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  - o comunicado diz que as regras "passam a valer após o período de regulamentação, previsto para o primeiro semestre de 2027";
+  - as LCs 1.075 e 1.076 dizem "entra em vigor em 180 dias, contados da data de sua publicação" (14/07/2026, ou seja, 10/01/2027);
+  - o art. 218 dá até 180 dias depois da vigência para os regulamentos de licenciamento e do CMDUA.
+- Hipóteses em ordem e teste que diferencia cada uma: (1) regulamentos publicados; (2) procedimento provisório; (3) vigência adiada por lei; (4) corrida aos protocolos. Teste das hipóteses 1 e 2: todos os atos do SAPL desde a sanção, com busca nas novas leis pela ementa e pela indexação. A hipótese 3 não foi testada: `sapl.camarapoa.rs.gov.br` deu connect_unreachable no proxy. A hipótese 4 depende de dado não publicado.
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:
+  - urllib direto na API caiu com "connection reset" (ws_closed_mid_exchange); curl com `--retry 4 --retry-all-errors` passou;
+  - o coletor usa `comum.baixar`, que repete com espera.
+  - O regex automático de "regulament|decreto|lei específica" pega 60 artigos, mas mistura exigência com menção (ex.: o art. 1 da LUOS "regulamenta o uso do solo"). Foi preciso classificar à mão, numa tabela que o tratamento confere: o tratamento para se surgir artigo sem classe.
+- Causa demonstrada, evidência e causas ainda incertas:
+  - de 14/07 a 27/11/2026, 475 atos (193 decretos, 122 leis, 8 LCs) e 0 citam as novas leis;
+  - 20 artigos pedem ato obrigatório do Executivo (12 PDUS, 8 LUOS), 14 pedem ato condicional e 9 pedem lei específica;
+  - 3 decretos ainda mudam o regime pela LC 434/1999 (todos de AEIS).
+  - Incerto: minutas internas não publicadas; atos depois de 27/11 (o SAPL anda atrás do DOPA).
+- Correção exata, arquivos, configurações e condições de aplicação: coletor novo (uma fotografia por data de coleta, `normas-desde-<data>-coleta-<data>.json.gz`), ficha `pdus-regulamentacao-poa`, matéria em rascunho.
+- Verificação de implementação, build, runtime e jornada do usuário: `verificar_dados` 0 erro (72 tabelas); `verificar_site` 0 erro (328 páginas); testes do motor e de tools OK.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: a busca usa ementa e indexação, não o texto integral; a Câmara ficou inacessível.
+- Recuperação, efeitos colaterais e como reconhecer regressão:
+  - corrigi no meio da apuração uma leitura apressada: o Decreto 23.810 (pôlderes 7 e 8) é requisição de **imóveis**, não de serviço, e não explica o contrato das obras civis que falta no LicitaCon (PORTOALEGRE-2026-005);
+  - ler a ementa inteira antes de ligar um ato a uma lacuna.
+- Achados com valor para outras pautas (detalhe em `editorial/pesquisa-sapl-atos-2026-07-a-11.md` no projeto):
+  - 61 decretos de créditos suplementares somam R$ 1,35 bilhão na ementa em quatro meses e meio (valor bruto: anulação compensa parte);
+  - Decreto 24.008: regularização da dívida do Estado com o DMAE;
+  - LC 1.077 e Decreto 23.895: POAISS (arrecadação do ISS);
+  - Decreto 23.869: CIPE monitora o PLACON (matéria publicada);
+  - Lei 14.618: crédito da Caixa para a Estação de Transbordo (série lixo);
+  - Decreto 23.903: EMEI nova (série creche);
+  - decretos 23.810, 23.952 e 24.018: requisição de imóveis nos pôlderes, prorrogada duas vezes;
+  - 56 leis de nome de rua: volume alto, pouco valor.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - comunicado com data de vigência ou "a partir de": abra o artigo de vigência da lei antes de repetir a data;
+  - para saber se algo foi regulamentado, rode `coletores/sapl_normas.py --desde <sanção>` e filtre a ementa pelo número da lei;
+  - ausência no SAPL não é prova: confira no DOPA;
+  - a cada nova coleta do SAPL, passe os olhos por créditos suplementares, regulamentações e requisições: rendem pauta.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/49 (matéria em rascunho, sem publicação).
+
+## 2026-12-02 · POLITICAS-2026-001 · Motores do PANDORA não coletam na nuvem do Claude ("DNS não resolvido"); política interna de uso de IA nasce como produto avulso
+
+- Projeto, componente, ambiente, revisão e fuso horário: pandora-cloud, `engine/pandora_web.py`, `engine/PANDORA_POLITICAS.py` 1.1.0 e motor novo `engine/PANDORA_POLITICA_IA.py` 1.0.0; sessão Claude Code na nuvem (ambiente `pandora-cloud`, rede limitada); main 06febf1; horário de Brasília.
+- Pedido e critério observável de aceite: auditar o site de um lead com os motores do PANDORA; depois, ter o produto "Política de uso de IA e LGPD" (avulso, sem advogado, treinamento na v1, setores advocacia, saúde e contabilidade). Aceite: SPEC-POLIA-1 a 10 em `pandora-cloud/specs/2026-12-politica-uso-ia.md`.
+- Memória consultada antes da mudança (commit e IDs): MEMORIA.md@ffc7b20; nenhuma entrada sobre `PANDORA_COLETA_PROXY`, PANDORA POLÍTICAS ou política interna de IA.
+- Sintoma, ponto de reprodução, comportamento esperado e observado:
+  - `python engine/PANDORA_GEO_SCORE.py --url https://<site>/` caiu com `pandora_web.FetchError: DNS não resolvido: <host>`, mesmo com o host liberado na rede do ambiente e `curl` respondendo 200.
+  - Antes de liberar o host, o `curl` recebia `403 Forbidden (agent proxy: no rule or network setting allows this host)`.
+- Hipóteses em ordem e teste que diferencia cada uma:
+  1. host fora da lista da rede: `curl -sI` dá 403 do proxy (era, no começo);
+  2. o motor resolve o nome sozinho e não passa pelo proxy: `curl` 200 e motor "DNS não resolvido" ao mesmo tempo (era, depois de liberar o host).
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho:
+  - liberar o host em `update_environment` (`<dominio>` e `www.<dominio>`): `curl` passou, motor não;
+  - ler `pandora_web._proxy()`: o coletor só usa proxy se `PANDORA_COLETA_PROXY=http://host:porta` estiver definido.
+- Causa demonstrada, evidência e causas ainda incertas: a sessão na nuvem não tem DNS direto; toda saída passa pelo proxy em `HTTPS_PROXY`. Sem `PANDORA_COLETA_PROXY`, o `pandora_web` resolve o nome localmente e falha. Com `PANDORA_COLETA_PROXY=$HTTPS_PROXY`, GEO Score, Porteiro e Schema Audit rodaram (4 de 4 páginas).
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - na sessão: `export PANDORA_COLETA_PROXY=$HTTPS_PROXY` antes de rodar qualquer motor que colete;
+  - o host do site também precisa estar na rede do ambiente.
+  - Atenção: `PANDORA_SCHEMA_AUDIT.py` grava com `--out` (não aceita `--json`); `PANDORA_PORTEIRO.py` recebe a URL como argumento posicional.
+- Achados do produto novo (política interna de uso de IA):
+  - o `uso_ia` do PANDORA POLÍTICAS só audita a página pública; não escrevia política nem tratava do uso interno;
+  - a base citava "PL 2.338/2023 em tramitação" e só as diretrizes do Google. Em 02/12/2026 o PL segue na Câmara ("Aguardando Parecer"), não é lei. Base nova: LGPD, Res. CD/ANPD 30/2025, CFM 2.454/2026, OAB Rec. 001/2024;
+  - saúde que declara IA no atendimento passa a ter `uso_ia` obrigatória (CFM 2.454/2026: paciente informado);
+  - erro evitado: as "ações educativas" estão no caput do art. 50 da LGPD; o § 2º, I, g trata de plano de resposta a incidentes;
+  - erro evitado: a política pública prometia "identificamos imagens" e "atendimento automático" mesmo sem essas atividades declaradas. A promessa pública só entra quando a interna tem a regra (teste `Publica.test_so_promete_o_que_a_interna_define`);
+  - não confirmados (não usar sem conferir na fonte oficial): guia final da ANPD sobre IA em 2026; prazo de 180 dias da CFM 2.454/2026.
+- Verificação de implementação, build, runtime e jornada do usuário: `tests/test_politica_ia.py` (23 testes, 38 subtestes) e `tests/test_cloud_engine_smoke.py` aprovados; portão da governança APROVADO; CI local completo no PR do pandora-cloud. Sem tela no portal nesta versão (só linha de comando).
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: respostas sintéticas nos testes; nenhuma empresa real usou o produto ainda. Não é parecer jurídico.
+- Recuperação, efeitos colaterais e como reconhecer regressão: `analisar` do PANDORA POLÍTICAS agora passa os setores para `conferir` e `sintese`; quem chama `conferir(pid, texto)` sem setores mantém o comportamento antigo. Regressão: `uso_ia` de saúde volta a "esperada" mesmo com "triagem com inteligência artificial" na home.
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - motor do PANDORA com "DNS não resolvido" na nuvem: `echo $HTTPS_PROXY`, `curl -sI https://<host>/`; 403 do proxy → liberar host; 200 → `PANDORA_COLETA_PROXY=$HTTPS_PROXY`;
+  - mudou lei ou norma de conselho: subir `CATALOGO_VERSAO` e `CONFERIDO_EM` no `PANDORA_POLITICA_IA.py` e gerar de novo.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: pandora-cloud, ramo `claude/determined-meitner-pbxhvo`, commit c77f84a (PR a abrir com aprovação do operador); sem deploy.
+
 ## 2026-12-01 · DORA-2026-001 · Dora errava o tema da pergunta, ignorava "e agora?" e não explicava a queda da nota
 
 - **Projeto, componente, ambiente, revisão e fuso horário:** `pandora-cloud`, `pandora_cloud/assistant_guidance.py`, `assistant_context.py` e `dora_learning.py`; sessão Claude Code na nuvem; trabalho em 2026-11-19, merge com o main `06febf1` em 2026-12-01; PR #238; horários em UTC.
@@ -1307,4 +1422,5 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
   - Dora respondeu sobre outro assunto? Rode `guide("<pergunta>")["topic"]` e acrescente a pergunta à tabela de `tests/test_dora_inteligencia.py` antes de mexer nas palavras-chave.
   - "nota caiu" sem módulos? Confira `scores_json` das duas últimas auditorias concluídas do site.
   - Passo de navegador falhou com `Tunnel connection failed: 403` em `cdn.jsdelivr.net`? É o proxy da sessão: confira o SRI do pacote npm e rode o teste com o arquivo local.
-- **Links:** [PR #238](https://github.com/raphaelsousapereira/pandora-cloud/pull/238); merge e confirmação pela dona do repositório pendentes.
+- **Links:** [PR #238](https://github.com/raphaelsousapereira/pandora-cloud/pull/238), junto no main em 2026-12-03 (`56e7af8`) a pedido da dona do repositório.
+- **Retificação 2026-12-03:** depois de juntar o main `01846ed`, os jobs `test` do Actions foram cancelados pelo limite de 15 min: a suíte passou de ~2.150 testes e leva 16–18 min. Comparação local com o mesmo comando: PR 8 falhas e 2 erros, main 9 e 3, nenhuma falha exclusiva do PR. As que restam no main: `test_linha_do_tempo`, `test_painel_admin`, `test_schema_admin`, `test_youtube_studio` e `test_assistant_blog_sinais` (manifesto do PANDORA_BLOG). Próxima vez: se `test` aparecer *cancelled*, veja o horário de término antes de procurar teste travado; o limite de 15 min do `ci.yml` precisa subir.

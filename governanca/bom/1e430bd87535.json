@@ -2,20 +2,20 @@
   "formato": "pandora-bom/1",
   "kit": "1.0.0",
   "projeto": "pandora-memoria-tecnica",
-  "gerado_em": "2026-12-01T21:44:20+00:00",
-  "base": "2dfdf7017a8da578f45786bf6e55d9f24528d13c",
-  "head": "f4f8164adf81aac10801bf0d8d9a4e14e766806d",
+  "gerado_em": "2026-12-02T01:59:26+00:00",
+  "base": "7d8217d0332daf4a3a2f8d4c659bacbfc67ab4c6",
+  "head": "1e430bd87535175fd368c568cbb2acb00775957a",
   "commits": [
     {
-      "sha": "f4f8164adf81aac10801bf0d8d9a4e14e766806d",
+      "sha": "1e430bd87535175fd368c568cbb2acb00775957a",
       "autor": "Claude",
-      "data": "2026-12-01T21:44:14+00:00",
-      "titulo": "DORA-2026-001: roteamento, continuação e variação da nota da Dora",
+      "data": "2026-12-02T01:59:19+00:00",
+      "titulo": "PORTOALEGRE-2026-031: SAPL como fonte de pauta; vigência do Plano Diretor e pistas dos 475 atos",
       "agentes_ia": [
         "Claude"
       ],
       "sessoes": [
-        "https://claude.ai/code/session_01X5twfSQDK5WEUzdB19Dz4U"
+        "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
       ]
     }
   ],
@@ -24,7 +24,7 @@
       "Claude"
     ],
     "sessoes": [
-      "https://claude.ai/code/session_01X5twfSQDK5WEUzdB19Dz4U"
+      "https://claude.ai/code/session_01X5twfRA9T6FW9PRbr5Z3ML"
     ],
     "commits_com_ia": 1,
     "commits": 1
@@ -33,21 +33,15 @@
     {
       "caminho": "MEMORIA.md",
       "estado": "M",
-      "sha256": "98cecae53e00967fbe52f1eb0a74bc016f6da3824293754db981f08e56a95022"
+      "sha256": "a24bf4be06808a311443d95fd14bd8715b349c90e8be7007ff96e91bae3c73f4"
     }
   ],
   "especificacao": {
-    "itens": [
-      "SPEC-DORA-1@pandora-cloud",
-      "SPEC-DORA-2@pandora-cloud",
-      "SPEC-DORA-3@pandora-cloud",
-      "SPEC-DORA-4@pandora-cloud",
-      "SPEC-DORA-5@pandora-cloud"
-    ],
-    "sem_spec": null
+    "itens": [],
+    "sem_spec": "acréscimo de entrada em MEMORIA.md seguindo MODELO.md, sem mudança de código."
   },
   "memoria": {
-    "commit": "2dfdf7017a8da578f45786bf6e55d9f24528d13c"
+    "commit": "7d8217d"
   },
   "portao": {
     "aprovado": true,
