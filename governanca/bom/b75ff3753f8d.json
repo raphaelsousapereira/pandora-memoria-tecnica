@@ -1,0 +1,130 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-03T12:49:13+00:00",
+  "base": "9e6707be2ec84c574935acfaceaea2266a7aaf66",
+  "head": "b75ff3753f8d8b7b1543f0a461955768213cb43c",
+  "commits": [
+    {
+      "sha": "b75ff3753f8d8b7b1543f0a461955768213cb43c",
+      "autor": "Claude",
+      "data": "2026-12-03T12:49:06+00:00",
+      "titulo": "Merge do main; PORTOALEGRE-2026-034 (renumerada: o main já tinha 032 e 033)",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfTz2pZuLVBpq4v5smC"
+      ]
+    },
+    {
+      "sha": "b46ddfb1bce256f6967210583e63045cc3b03937",
+      "autor": "Claude",
+      "data": "2026-12-03T12:48:45+00:00",
+      "titulo": "Merge remote-tracking branch 'origin/main' into claude/porto-alegre-school-age-3fczvo",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": []
+    },
+    {
+      "sha": "7bfd7a22c152a35e239dbf6dea1fce8bc584a5e5",
+      "autor": "Claude",
+      "data": "2026-12-03T12:37:23+00:00",
+      "titulo": "PORTOALEGRE-2026-033: merge do main (ID renumerado) e retificação da publicação da matéria 138",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfTz2pZuLVBpq4v5smC"
+      ]
+    },
+    {
+      "sha": "b1a117757686402357ae2dceb83650007839fded",
+      "autor": "Claude",
+      "data": "2026-12-03T02:32:00+00:00",
+      "titulo": "Retificação PORTOALEGRE-2026-032: convênio 2019-2021 e frequência do Censo 2022",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfTz2pZuLVBpq4v5smC"
+      ]
+    },
+    {
+      "sha": "887154e6b5654c6f94457f688dd469093899d5f0",
+      "autor": "Claude",
+      "data": "2026-12-02T22:15:51+00:00",
+      "titulo": "PORTOALEGRE-2026-032: INEP sem certificado intermediário; armadilhas do Censo Escolar",
+      "agentes_ia": [
+        "Claude"
+      ],
+      "sessoes": [
+        "https://claude.ai/code/session_01X5twfTz2pZuLVBpq4v5smC"
+      ]
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Claude"
+    ],
+    "sessoes": [
+      "https://claude.ai/code/session_01X5twfTz2pZuLVBpq4v5smC"
+    ],
+    "commits_com_ia": 5,
+    "commits": 5
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "8835131a9fe4b0c58455bd496d51a310482b52bf233d6e16f4e68c128a4f3426"
+    }
+  ],
+  "especificacao": {
+    "itens": [],
+    "sem_spec": "registro de memória técnica (texto), sem mudança de código ou de regra"
+  },
+  "memoria": {
+    "commit": "9e6707b"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
