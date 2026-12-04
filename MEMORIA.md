@@ -1500,3 +1500,26 @@ Com autorização de publicação, o PR #296 foi integrado à main em `714384939
 - Recuperação, efeitos colaterais e como reconhecer regressão: regressão é ATENÇÃO na trava 10 em texto com data de volta escrita no presente; o teste novo cobre o caso.
 - Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar: ATENÇÃO da Alma que contradiz o texto → `grep -n "VOLTA\|CRITICA\|INTENCAO" tools/alma.py` e testar a frase com `re.search` antes de reescrever a matéria. Se aparecerem várias formas novas, trocar a lista por raízes (`volt\w+ ao assunto`).
 - Links de evidência revisados, PR, deploy, data e responsável pela confirmação: [PR #59](https://github.com/raphaelsousapereira/porto-alegre-em-dados/pull/59), commit `48725b1`; sem deploy; aprovação do editor pendente.
+
+## 2026-12-04 · CS-2026-001 · Agente de Customer Success no saas-forge; `test_governanca` com 12 erros "git commit … exit status 128" quando o ambiente assina commits
+
+- Projeto, componente, ambiente, revisão e fuso horário: pandora-saas-forge, `pandora_saas_forge/cs_agent.py` (novo); sessão GitHub Copilot (agente) em codespace; base `e2686ba` do ramo principal `claude/new-saas-capability-4u2f81`; horários em UTC.
+- Pedido e critério observável de aceite: agente de IA de CS, começando por alerta de risco de churn e e-mail proativo com aprovação humana. Aceite: SPEC-CS-1 a 7 em `pandora-saas-forge/specs/2026-12-agente-cs.md`.
+- Memória consultada antes da mudança (commit e IDs): `MEMORIA.md@e3ff245`; nenhum caso sobre CS ou churn. Aplicáveis: GOVERNANCA-2026-001 (ramo principal não é `main`) e DORA-2026-001 (regras determinísticas, sem IA paga, tabela de casos nos testes). Primeiro teste: `python -m unittest tests.test_saas_forge_cs_agent`.
+- Sintoma, ponto de reprodução, comportamento esperado e observado: `python -m unittest discover -s tests -p 'test_governanca.py'` deu 12 erros `CalledProcessError: ('git', 'commit', '-q', '-m', 'inicial') … exit status 128`, também sem a mudança (`git stash -u`).
+- Hipóteses em ordem e teste que diferencia cada uma:
+  1. falta de identidade git: rodar com `GIT_AUTHOR_*`/`GIT_COMMITTER_*` e `GIT_CONFIG_GLOBAL=/dev/null` → continuou com 12 erros (descartada);
+  2. assinatura obrigatória do ambiente: `cd $(mktemp -d) && git init -q && git commit -q --allow-empty -m x` → `gpg failed to sign the data`; o assinador recusa commit sem o trailer `Co-authored-by` do agente (confirmada).
+- Tentativas em ordem, comando ou ação, resultado e motivo para mudar de caminho: ver hipóteses; `git config --show-origin` mostrou `commit.gpgsign=true` e `gpg.program` vindos da linha de comando do ambiente.
+- Causa demonstrada, evidência e causas ainda incertas: o ambiente injeta `commit.gpgsign=true` com um assinador que exige o trailer de coautor; os repositórios temporários dos testes fazem commits sem esse trailer. Não é defeito do kit.
+- Correção exata, arquivos, configurações e condições de aplicação:
+  - teste: `GIT_CONFIG_PARAMETERS="'commit.gpgsign=false'" python -m unittest discover -s tests -p 'test_governanca.py'` → 12 OK; nada mudou no kit;
+  - agente de CS: Health Score 0–100 com peso por componente (uso, tendência, tickets, NPS, pagamento, onboarding), sinais de churn/upsell, ações `email`/`alerta_csm`/`upsell` pendentes de aprovação com ID estável, `executar` só do aprovado e idempotente por histórico, redator de LLM opcional com fallback (`redator_falhou`), `briefing` e CLI `python -m pandora_saas_forge.cs_agent analisar|executar|briefing`; exemplo `examples/cs_contas.json`.
+- Verificação de implementação, build, runtime e jornada do usuário: `test_saas_forge_cs_agent` 13 OK; `test_saas_forge*` 52 OK; `test_visual_presets`, `test_support_bundle`, `sync_visual_assets --check` OK; portão APROVADO sobre o commit `dedd048`; `registrar` → registro #2 íntegro.
+- Cobertura real, simulações, falhas de ambiente e limites da conclusão: só contas sintéticas; sem conectores reais (CRM, uso, e-mail) nem envio real; limiares fixos (queda 30%, renovação 60 dias, NPS ≤ 6, 3 tickets, onboarding parado 14 dias, upsell 90%) ainda não calibrados com histórico.
+- Recuperação, efeitos colaterais e como reconhecer regressão: módulo novo, sem efeito no forge. Regressão: e-mail com Health Score/MRR no texto, ação enviada sem aprovação ou repetida com o mesmo histórico (cobertos em `tests/test_saas_forge_cs_agent.py`).
+- Próxima ocorrência: primeira consulta, teste mais barato e critério para escalar:
+  - `test_governanca` com "exit status 128" em `git commit`: rode o commit vazio em pasta temporária; se falhar com gpg, use `GIT_CONFIG_PARAMETERS="'commit.gpgsign=false'"`;
+  - sessão Copilot com ações negadas: o ambiente exige autorização explícita para criar spec, commit, push, PR e para o nome do ramo de destino do PR; "aprovado" ou "faça o melhor" não bastam para o destino;
+  - conta com sinal errado: acrescente o caso à tabela `test_tabela_de_sinais` antes de mudar limiar.
+- Links de evidência revisados, PR, deploy, data e responsável pela confirmação: [pandora-saas-forge PR #9](https://github.com/raphaelsousapereira/pandora-saas-forge/pull/9), juntado em 2026-12-04 15:12 UTC (`5340488`) pela dona do repositório; sem deploy.

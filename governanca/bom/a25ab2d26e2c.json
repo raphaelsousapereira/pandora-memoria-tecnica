@@ -1,0 +1,83 @@
+{
+  "formato": "pandora-bom/1",
+  "kit": "1.0.0",
+  "projeto": "pandora-memoria-tecnica",
+  "gerado_em": "2026-12-04T15:59:56+00:00",
+  "base": "e3ff24579de735f7587ccf6bdffe760585ada6a9",
+  "head": "a25ab2d26e2cb6e64e38f191f7cf7361e6ad5e8a",
+  "commits": [
+    {
+      "sha": "a25ab2d26e2cb6e64e38f191f7cf7361e6ad5e8a",
+      "autor": "raphaelsousapereira",
+      "data": "2026-12-04T15:59:44Z",
+      "titulo": "MEMORIA: CS-2026-001 (agente de CS no saas-forge; test_governanca e assinatura de commits)",
+      "agentes_ia": [
+        "Copilot"
+      ],
+      "sessoes": []
+    }
+  ],
+  "ia": {
+    "agentes": [
+      "Copilot"
+    ],
+    "sessoes": [],
+    "commits_com_ia": 1,
+    "commits": 1
+  },
+  "arquivos": [
+    {
+      "caminho": "MEMORIA.md",
+      "estado": "M",
+      "sha256": "fe2e49c3c26faa2849db9c18e42b16b9c2ac922c9e5420ed810e877216b2afc5"
+    }
+  ],
+  "especificacao": {
+    "itens": [
+      "SPEC-CS-1@pandora-saas-forge",
+      "SPEC-CS-7@pandora-saas-forge"
+    ],
+    "sem_spec": null
+  },
+  "memoria": {
+    "commit": "e3ff245"
+  },
+  "portao": {
+    "aprovado": true,
+    "itens": [
+      {
+        "id": "G1",
+        "status": "aprovado"
+      },
+      {
+        "id": "G2",
+        "status": "aprovado"
+      },
+      {
+        "id": "G3",
+        "status": "aprovado"
+      },
+      {
+        "id": "G4",
+        "status": "aprovado"
+      },
+      {
+        "id": "G5",
+        "status": "aprovado"
+      },
+      {
+        "id": "G6",
+        "status": "aprovado"
+      },
+      {
+        "id": "G7",
+        "status": "aprovado"
+      }
+    ]
+  },
+  "aprovacao_humana": {
+    "tipo": "pull_request",
+    "estado": "pendente",
+    "nota": "A aprovação humana é o review e o merge deste PR no GitHub."
+  }
+}
